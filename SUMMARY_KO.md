@@ -1,74 +1,74 @@
-# Qualia Abstraction Axioms in Lean 4 — 한국어 요약 (v0.3)
+# Qualia Abstraction Axioms in Lean 4 — 한국어 요약 (v0.4)
 
-- **제목:** Qualia Abstraction Axioms in Lean 4: From Minimal Relational Negative Results (v0.2) to Restored Total-System Axioms (v0.3)
+- **제목:** Qualia Abstraction Axioms in Lean 4: v0.2 부정 결과 대조군, v0.3 전체계 복원, v0.4 무한 비순환 체계·동형 불변성·자기동형 대칭 깨짐
 - **저자:** Junghoo Huh (Independent Researcher)
-- **성격:** 형식 논리, 부정 결과 대조군(v0.2), 및 전체계(Total System) 공리 복원 형식화(v0.3)
 - **형식 검증 환경:** 순수 Lean 4.16.0 Core (`Init` 전용, 외부 라이브러리 0개, `sorryAx` 0개, GitHub Actions 실제 커널 컴파일 검증)
-- **모듈 구성:**
-  - [`QualiaAbstraction.lean`](./QualiaAbstraction.lean) — **v0.2 (원형 보존):** 최소 관계 공리계 + Codex v0.1 감사 반례의 기계 증명 (35개 정리)
-  - [`QualiaAbstractionV3.lean`](./QualiaAbstractionV3.lean) — **v0.3 (신규 통합):** 누락되었던 12/12 전체계(`TotalSystem`) 공리 복원 + 정직한 미해결 경계선 명시 (26개 정리)
+- **모듈 구성 (총 128개 공개 정리 검증 완료):**
+  - [`QualiaAbstraction.lean`](./QualiaAbstraction.lean) — **v0.2 (원형 보존):** 최소 관계 공리계 + v0.1 감사 반례의 기계 증명 (**35개 정리**)
+  - [`QualiaAbstractionV3.lean`](./QualiaAbstractionV3.lean) — **v0.3 (원형 보존):** 전체계(`TotalSystem`) 공리 복원 (**26개 정리**)
+  - [`QualiaAbstractionV4.lean`](./QualiaAbstractionV4.lean) — **v0.4 (신규):** 무한 매장(`InfiniteTotalSystem`), 유한 회로 전면 배제, 임의 길이 순환 차단, 절제 공리 보강, 영역 제한 실재성(`IsRealInX`), 동형 불변성 및 자기동형 대칭 깨짐 (**67개 정리**)
+- **외부 적대적 감사 원문 (무편집 보존):** [v0.1](./codex_audit_report.md) · [v0.3](./codex_audit_report_v3.md) · [v0.4](./codex_audit_report_v4.md)
 
 ---
 
-## 1. 투명한 경과 고지: 왜 v0.1/v0.2가 뚫렸고, v0.3은 무엇을 복원했는가?
+## 1. v0.2 → v0.3 → v0.4 투명한 진화 경과
 
-이 저장소는 **"의식(Qualia)을 해결했다"**고 주장하지 않습니다. 대신 **어떤 공리를 빼면 무엇이 무너지고(v0.2), 어떤 공리를 복원하면 무엇이 닫히며, 그래도 여전히 남는 한계는 무엇인가(v0.3)**를 Lean 4 커널로 정직하게 대조 검증합니다.
-
-### v0.1 / v0.2가 2비트 부분 회로·복수 실재·3-사이클 반례를 허용한 이유
-
-v0.1의 AI 보조 형식화 과정에서는 저자의 원래 설계 중 핵심이었던 다음 네 가지 공리가 누락되어, `X`가 `Obj` 안의 임의의 한 점으로만 취급되었습니다.
-
-1. **전체계 추상화 공리 (`total_abstracts_parts`):** `∀ a, InX a → a ≠ X → Abs X a` — `X`는 그래프의 임의 노드가 아니라, 내부의 모든 진부분(`a ≠ X`)을 단방향 추상화하는 **전체계(Total System)**임.
-2. **`X ∪ Xᶜ` 엄격한 외부 분리 (`InX`, `comp_X_exterior`, `inX_no_handle_exterior`, `exterior_no_abs_inX`):** `Comp X`는 100% 외부 `Xᶜ`(`¬ InX`)에 놓이며, `X` 내부는 `Xᶜ`를 다룰 수 없고 `Xᶜ`는 `X` 내부를 단방향 추상화할 수 없음.
-3. **계 내부 완전성 (`IsCompleteInX`):** `X` 내부에서의 자기완전성 명제.
-4. **제거·절제 의존성 (`SurvivesWithout`, `abs_implies_removal_dep`):** 단방향 추상화 `u → a`는 `u` 제거 시 `a`가 존속하지 못하고(`¬ SurvivesWithout a u`), `a` 제거 시 `u`는 존속하는(`SurvivesWithout u a`) 비대칭 의존성을 요구함.
-
-이 네 공리가 빠진 상태였기 때문에 v0.1은 외부 적대적 감사([codex_audit_report.md](./codex_audit_report.md))에서 2비트 부분 조회표, 복수 실재, 3-사이클, 2×2 독립성 반례에 의해 정확히 격파되었습니다. v0.2는 이를 숨기지 않고 [`QualiaAbstraction.lean`](./QualiaAbstraction.lean)에 부정 정리로 직접 형식화했으며, v0.3에서도 역사적 대조군으로 그대로 보존합니다.
+이 저장소는 **"의식(Qualia)을 해결했다"**고 주장하지 않습니다. 각 버전의 소스 코드와 외부 적대적 감사 보고서를 한 글자도 지우지 않고 보존하면서, **어떤 공리를 추가하면 어떤 반례가 수학적으로 죽고, 그럼에도 어떤 반례와 본질적 한계가 살아남는지**를 Lean 4.16.0 커널로 정직하게 검증합니다.
 
 ---
 
-## 2. v0.3 복원 정리 목록 (`QualiaAbstractionV3.lean`, 26개 정리)
+## 2. v0.4 핵심 형식 성과 (`QualiaAbstractionV4.lean`, 67개 정리)
 
-1. **계 내부 근원 유일성 (`unique_real_in_X`, `no_two_reals_in_X`, `exists_real_in_X`):**
-   - `InX a ∧ IsReal a → a = X`. `X` 내부에서는 `X` 자신이 **유일한 `IsReal` 근원**이며, v0.2의 복수 실재(`multiQSystem`) 및 3-사이클(`cycle3System`) 반례가 `X` 내부에서 성립할 수 없음.
-2. **모든 진부분의 보편 반증 (`proper_part_falsified_by_S`, `proper_part_not_isReal`):**
-   - 논리 객체 `L`, 피자, CPU, 2비트 게이트, 단일 픽셀 등 `X` 내부의 모든 진부분 `a ≠ X`는 반드시 반증 신호 `FalsifierS a`를 발동하고 `¬ IsReal a`가 됨.
-3. **논리 `L` 배제 및 `X`의 `IsQ` 자동 통과 (`X_abstracts_L`, `L_not_isReal`, `L_not_isQ`, `X_isQ`):**
-   - `X`는 `L`을 단방향 추상화하며 `IsQ`의 세 조건(`val X = X`, `¬ Handle X (Comp X)`, `Abs X L`)을 모두 만족함.
-4. **v0.2 2비트 부분 조회표 반례 차단 (`two_bit_partial_lut_fails_total_system`):**
-   - v0.2의 부분 조회표 `Expr(a, z) := (a = (false,false)) ∧ (z = (false,true))`는 `total_abstracts_parts`를 만족할 수 없음을 기계 증명.
-5. **계 내부 완전성 및 대우 기반 외부 반증 (`X_is_complete_in_X`, `proper_part_incomplete_in_X`, `contrapositive_L_handles_comp_refutes_eq_X`):**
-   - `X`는 `X` 내부에서 완전하며 모든 진부분은 불완전함. 또한 `L`이 `Comp q`를 다룰 수 있다면(`Handle L (Comp q)`), 대우에 의해 `q ≠ X`임.
-6. **제거·절제 테스트 (`ablation_survival_refutes_abs`, `proper_part_removal_dep_on_X`):**
-   - `q`가 `u` 없이도 존속한다면(`SurvivesWithout q u`), `u`는 `q`를 단방향 추상화할 수 없음(`¬ Abs u q`). 무관한 잡음 회로를 제거.
-7. **구성적 무모순성 모델 (`totalToyModel`):**
-   - 4원소 유한 모델 `{totalX, logicL, part, ext}`로 복원된 공리계 전체에 모순이 없음을 입증(`totalToy_X_isReal`, `totalToy_X_isQ`, `totalToy_part_falsified`, `totalToy_part_not_isReal`).
-8. **정직한 미해결 경계선 (`physicalTotalModel`, `physicalTotal_also_valid`):**
-   - 유일 근원 `X`의 이름표를 현상적 전체계 `Q` 대신 **물리 우주 전체계 `P_total`**로 바꾼 모델도 `TotalSystem`의 모든 공리를 완전히 동일하게 만족함. 즉, v0.3은 모든 진부분·사이클·복수 실재 반례를 정리하지만, **순수 관계 공리만으로는 `X = Q`와 `X = P_total`이 구조적으로 동형**이라는 철학적 최전선은 여전히 남아 있음을 정직하게 증언함.
+### 목표 1 — 유한 회로·스타 게이트·순환·외부 실재 누수·`¬ Expr` 자명 절제 차단
+
+1. **순수 Lean 4 Core 비둘기집 원리 & 모든 유한 모델/회로 배제:**
+   - `InfiniteTotalSystem`은 논리 `L` 아래 `InX` 내부로의 단사 매장 `code : Nat → Obj` (`code_in_X`, `code_ne_X`, `code_inj`, `L_abstracts_code`)을 요구함.
+   - `no_inj_nat_to_fin`: 외부 라이브러리 없이 `n`에 대한 귀납법으로 $\neg \exists f : \mathbb{N} \hookrightarrow \mathrm{Fin}\, n$을 증명.
+   - `no_inj_to_fin_of_v4` / `no_finite_model_of_v4`: 임의의 유한 타입 `Fin n`(및 `Fin n`으로 단사 매장되는 모든 유한 타입)은 `InfiniteTotalSystem`이 될 수 없음.
+   - `no_2bit_circuit_model_of_v4`: v0.2 부분 2비트 LUT와 v0.3 `completeTwoBitStar` (`Bool × Bool`)를 모두 영구 배제.
+   - `no_kbit_circuit_model_of_v4`: 임의의 비트 폭 $k$에 대해 모든 유한 $k$-비트 조합논리 상태공간(`Fin k → Bool`)을 배제.
+2. **추상화의 엄격한 추이성(`abs_trans`) & 임의 길이 유한 순환 차단:**
+   - `no_cycle2`, `no_cycle3`, 귀납적 경로 `AbsPath` 기반 `absPath_implies_abs` 및 `no_abs_cycle`을 증명하여 v0.3의 내부 3-사이클(`L → B → C → L`)과 임의 길이 유한 `Abs`-순환을 전면 차단.
+3. **절제(`SurvivesWithout`) 공리 강화:**
+   - 자기 제거 생존 금지(`no_self_survival`)와 의존성 추이성(`dep_trans`)을 추가하고, `trivial_not_expr_fails_ablation`으로 `¬ Expr a a`인 모델에서 v0.3의 `fun a u => ¬ Expr u a`가 탈락함을 명시 증명.
+   - `code_depends_on_L_and_X`: 모든 `code n`이 제거 테스트에서 `L`과 `X` 모두에 의존함을 증명.
+4. **영역 제한 실재성(`IsRealInX`) & 중간층 `X → B → L` 정직한 분석:**
+   - `IsRealInX a := InX a ∧ ∀ u, ¬ Abs u a`로 외부 `.ext`의 `IsReal` 누수를 차단(`exterior_not_isRealInX`)하고, `unique_real_in_X`, `isRealInX_iff_X`, `global_isRealInX_and_isQ_iff_X`를 증명.
+   - **정직한 반례 증인(`intermediateBridgeModel`):** `X → B → L → code n` 모델을 직접 구성해 `intermediate_bridge_isQ_and_falsified` (`IsQ B ∧ FalsifierS B ∧ ¬ IsRealInX B`)를 증명함으로써, `IsRealInX` 없이 `IsQ` 단독으로는 중간층을 배제하지 못함을 숨김없이 기록하고, 충분조건 `no_proper_above_L_makes_isQ_iff_X`를 함께 증명.
+5. **구성적 무한 무모순성 모델 (`infiniteTotalModel`):**
+   - `InfObj := originX | logicL | code (n : Nat) | ext`로 v0.4 공리계 전체의 상대적 무모순성을 입증.
+
+### 목표 2 — `X = Q` (현상적 전체) vs `X = P_total` (물리적 전체) 정직한 정면승부
+
+1. **구조적 동형 불변성 정리 (`SystemIso`, `iso_preserves_all_predicates`, `non_iso_separation_necessary`):**
+   - `IsRealInX`, `FalsifierS`, `IsQ`, `IsCompleteInX`가 `SystemIso` 아래 100% 불변임을 증명.
+   - 명시적 무한 모델 `phenomenalTotalInfModel`(`Q`)과 `physicalTotalInfModel`(`P_total`) 사이의 `SystemIso`(`phenomenalPhysicalIso`)를 직접 구성하여, **동형 불변인 순수 관계 술어만으로는 동형인 `{Q, P_total}` 중 하나만 배제할 수 없으며, 분리를 위해서는 진정한 비동형 구조 불변량이 필요함**을 Lean 4 내부에서 증명.
+2. **비순환적 자기동형 대칭 깨짐 (`PlainRelAuto`, `plain_auto_fixes_X`, `automorphism_transitivity_refutes_total_system`):**
+   - `toFun X = X`를 가정하지 않고 오직 `(InX, Expr)`만 보존하는 무표지 관계 자기동형 `PlainRelAuto`를 정의.
+   - 모든 `(InX, Expr)` 자기동형이 반드시 `X`를 고정함(`plain_auto_fixes_X`)을 비순환적으로 증명하고, `InX` 위에서 자기동형이 추이적으로 작용하는 완전 균질/관찰자-중립 대칭 공간(`IsHomogeneousInX`)은 `InfiniteTotalSystem`이 될 수 없음을 증명(`automorphism_transitivity_refutes_total_system`).
+   - 구체적 예시로 무한·비순환·추이적·평행이동 불변 정수 순서 `(Int, True, <)` 배제(`homogeneous_int_order_cannot_be_total_system`)를 제시. *(단, 비균질 물리 우주 전체 `P_total`은 여전히 유일 루트를 고정하므로 살아남음을 정직하게 명시.)*
 
 ---
 
-## 3. 역사적 대조군: v0.2 부정 결과 (`QualiaAbstraction.lean`, 35개 정리)
+## 3. 외부 적대적 감사 v0.4 결과 요약 ([`codex_audit_report_v4.md`](./codex_audit_report_v4.md), 무편집 원문)
 
-v0.2 코드는 수정 없이 그대로 유지되며 CI에서 v0.3과 함께 매번 컴파일 및 `#print axioms` 감사됩니다.
+외부 심판(`Player ≠ Referee`)이 커밋 `bb50b19`의 `QualiaAbstractionV4.lean`을 냉혹하게 감사한 결과는 다음과 같습니다.
 
-- `twoBitCircuit_satisfies_all_criteria`: 최소 `System`에서는 2비트 부분 조합논리회로가 `IsQ ∧ IsReal ∧ ¬ FalsifierS`를 통과함.
-- `falsifierS_does_not_refute_isQ`: 사슬 모델 `10 → 00 → 01`에서 `IsQ ∧ FalsifierS` 동시 성립.
-- `independence_2x2_single_model` / `independence_2x2`: `(IsQ, IsReal)` 4가지 조합이 단일 4원소 모델에서 모두 실현됨.
-- `multiQ_non_unique` / `cycle3_no_real`: `IsReal ↔ IsQ` 가정 하 복수 근원 존재 및 3-사이클 실재 부재.
+### 통과한 성과 (🟢 Pass)
+- **Lean 4.16.0 커널 검증:** 총 128개 공개 정리(v0.2 35 + v0.3 26 + v0.4 67)가 `AuditAxioms.lean`과 정확히 일치하며 `sorryAx` 0개.
+- **모든 유한 대상 영역 및 유한 $k$-비트 상태공간 완전 배제:** v0.2 부분 LUT, v0.3 완전 2비트 스타 회로, 모든 `Fin n` 및 `Fin k → Bool` 모델 배제 성공.
+- **임의 길이 유한 `Abs` 순환 배제** 및 **외부 `.ext`의 `IsRealInX` 분류 누수 차단** 성공.
+- **구조적 동형 불변성(`SystemIso`, `non_iso_separation_necessary`)** 및 **비순환적 자기동형 `X` 고정(`PlainRelAuto`, `plain_auto_fixes_X`, `automorphism_transitivity_refutes_total_system`)**은 유효한 수학적 정리로 통과.
+
+### 여전히 뚫린 킬샷 및 한계 (🔴 Kill-Shot / 🟡 Caveat)
+1. **무한 비현상적 반례의 대거 생존 (Kill-Shot):** 지배적 루트 `X`, 별개 `L`, `L` 아래 가산 무한 원소를 가진 임의의 엄격 부분순서에 고립 외부 `E`, `Handle := False`, 상수 함수 `val := fun _ => X`, `W a u := a ≠ u ∧ ¬ A u a`를 부여하면 v0.4의 17개 공리와 `∀ a, IsQ a ↔ a = X`를 모두 통과함. 정적 무한 스타 그래프, 순서수 $\omega + 2$, 무제한 카운터, 정지한 튜링 머신 구성 공간, 이진 문자열 집합, PA 구문 정적 그래프, `physicalTotalInfModel`(`X = P_total`) 등이 모두 살아남음.
+2. **수정된 절제 자동 확장 (Kill-Shot):** `W a u := a ≠ u ∧ ¬ Abs u a`가 나머지 공리를 만족하는 *모든* 모델에 자동으로 `no_self_survival`, `dep_trans`, `abs_implies_removal_dep`를 충족시킴(또한 자기고리 `Expr a a`를 넣으면 원래 `¬ Expr u a`도 부활). 즉, 관계적 절제 공리만으로는 독립적인 인과 개입 의미론이 강제되지 않음.
+3. **기수 제약만의 `code : Nat → Obj` (Kill-Shot):** `code`의 단사성은 `L` 아래 가산 무한 기수($\ge \aleph_0$)만 강제할 뿐, 덧셈·곱셈·증명가능성·대각화 등 실제 괴델 산술 구조를 강제하지 않음.
+4. **기타 구조적 한계:** `total_abstracts_parts`의 Star-Root 사전 강제 잔존, `IsQ` 단독으로는 무한 개의 중간층 오탐(`X → Bₙ → L`) 허용, 무한 하강 `Abs`-사슬 허용(정초성 부재), 그리고 `homogeneous_int_order_cannot_be_total_system`의 `all_inX` 가정이 `comp_X_exterior`와 이미 직접 충돌하여 과잉결정됨(외부 `E`를 분리한 `Int ⊔ {E}`가 더 깨끗한 대조군).
+5. **Codex v0.4 최종 판결:** 🟢 무한 루트 엄격 부분순서·유한 불가능성·관계 자기동형 대칭에 관한 조건부 형식 이론으로는 **Pass**; 🔴 독립적 인과 절제·괴델 산술 내장·현상적 의식과 비현상적 전체의 온톨로지적 분리 이론으로서는 **Kill-Shot**.
 
 ---
 
-## 4. AI 활용 및 적대적 감사 고지 (AI Assistance & Audit Disclosure)
+## 4. AI 활용 고지
 
-- 공리계 원안 설계 및 연구 방향은 저자(Junghoo Huh)가 수행했으며, Lean 4 형식화·CI 구성·공리 감사에 AI 도구의 지원을 받았습니다.
-- v0.1 적대적 감사 보고서 원문: [codex_audit_report.md](./codex_audit_report.md)
-- v0.3 적대적 재감사 보고서 원문: [codex_audit_report_v3.md](./codex_audit_report_v3.md)
-  - **진정으로 개선된 점 (Pass):** `X` 내부 실재 존재·유일성, 전역 `IsReal ∧ IsQ` 유일성(`∀ a, (IsReal a ∧ IsQ a) ↔ a = X`), 실재가 전무한 모델 배제, 내부 2×2 독립성 배제.
-  - **Codex가 새로 찾아낸 v0.3 킬샷 (Kill-Shot):**
-    1. 기존 v0.2 2비트 부분 LUT도 `InX = {00, 01}`로 택하면 `TotalSystem`을 통과함.
-    2. **완전 2비트 스타 회로** `Expr(a,z) = ¬a₁ ∧ ¬a₀ ∧ (z₁ ⊕ z₀)` (`InX = {00, 01, 10}`)가 `TotalSystem`의 모든 공리와 `IsQ`, `IsReal`, `IsCompleteInX`, 전역 `IsReal ∧ IsQ` 유일성까지 통과함.
-    3. `total_abstracts_parts`의 Star-Root Fiat(지배적 루트 공리화).
-    4. 외부 `.ext`의 `IsReal` 누수 및 `X → B → L, X → L, E` 모델로 전역 2×2 `(IsQ, IsReal)` 독립성·`IsQ ∧ FalsifierS` 복원, 내부 `L → B → C → L` 3-사이클 허용.
-    5. `SurvivesWithout a u := ¬ Expr u a` 자동 확장에 의한 제거 테스트 자명화.
-    6. 열린 최전선이 `X = Q` vs `X = P_total` 둘로만 좁혀지지 않고 임의의 유한 스타 회로까지 모두 포함함.
+- 공리계 원안 설계 및 연구 방향은 저자(Junghoo Huh)가 수행했으며, Lean 4 형식화·CI 검증·외부 적대적 감사 실행에 AI 도구를 활용했습니다. 모든 수학적 정리는 Lean 4.16.0 커널이 직접 검증했습니다.
