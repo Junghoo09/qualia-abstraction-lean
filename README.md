@@ -6,7 +6,7 @@
 **Author:** Junghoo Huh (Independent Researcher)  
 **Format:** Formal Logic, Negative-Result Contrast, & Restored Total-System Formalization (Pure Lean 4 Core / `Init` only; zero external dependencies, zero `sorryAx`)  
 **Modules:** [`QualiaAbstraction.lean`](./QualiaAbstraction.lean) (v0.2 historical contrast, 35 theorems) · [`QualiaAbstractionV3.lean`](./QualiaAbstractionV3.lean) (v0.3 restored Total-System axioms, 26 theorems)  
-**Korean Summary:** [SUMMARY_KO.md](./SUMMARY_KO.md) · **Unedited v0.1 Adversarial Audit:** [codex_audit_report.md](./codex_audit_report.md)
+**Korean Summary:** [SUMMARY_KO.md](./SUMMARY_KO.md) · **Unedited Adversarial Audits:** [v0.1 (`codex_audit_report.md`)](./codex_audit_report.md) · [v0.3 (`codex_audit_report_v3.md`)](./codex_audit_report_v3.md)
 
 ---
 
@@ -105,7 +105,75 @@ lake env lean AuditAxioms.lean
 
 ### Verified `#print axioms` Output (Lean 4.16.0 Kernel CI)
 
-*(Pending latest v0.3 CI output — updated automatically once GitHub Actions verifies all 61 theorems across `QualiaAbstraction` and `QualiaAbstractionV3`.)*
+Verified by `Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)` in GitHub Actions (`lake build` + `lake env lean AuditAxioms.lean`):
+
+```text
+'QualiaAbstraction.abs_ne' does not depend on any axioms
+'QualiaAbstraction.expr_refutes_reverse_abs' does not depend on any axioms
+'QualiaAbstraction.abs_asymm' does not depend on any axioms
+'QualiaAbstraction.falsifierS_refutes_real' does not depend on any axioms
+'QualiaAbstraction.real_iff_not_falsifierS' does not depend on any axioms
+'QualiaAbstraction.not_isQ_L' does not depend on any axioms
+'QualiaAbstraction.bottom_not_isQ' does not depend on any axioms
+'QualiaAbstraction.contrapositive_exterior_falsification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QualiaAbstraction.conditional_X_isQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QualiaAbstraction.not_expr_reverse_insufficient_witness' does not depend on any axioms
+'QualiaAbstraction.toy_q_isQ' depends on axioms: [propext]
+'QualiaAbstraction.toy_q_isReal' depends on axioms: [propext]
+'QualiaAbstraction.toy_q_no_falsifier' depends on axioms: [propext]
+'QualiaAbstraction.toy_zero_passes_1_and_2' depends on axioms: [propext]
+'QualiaAbstraction.toy_zero_not_isQ' depends on axioms: [propext]
+'QualiaAbstraction.toy_zero_not_isReal' depends on axioms: [propext]
+'QualiaAbstraction.toy_out_unrelated' depends on axioms: [propext]
+'QualiaAbstraction.toy_out_isReal' depends on axioms: [propext]
+'QualiaAbstraction.toy_out_not_isQ' depends on axioms: [propext]
+'QualiaAbstraction.toy_refutes_theorem7_premise' depends on axioms: [propext]
+'QualiaAbstraction.twoBitComp_ne' depends on axioms: [propext]
+'QualiaAbstraction.twoBitComp_involutive' does not depend on any axioms
+'QualiaAbstraction.twoBitCircuit_isQ' depends on axioms: [propext]
+'QualiaAbstraction.twoBitCircuit_isReal' depends on axioms: [propext]
+'QualiaAbstraction.twoBitCircuit_no_falsifier' depends on axioms: [propext]
+'QualiaAbstraction.twoBitCircuit_satisfies_all_criteria' depends on axioms: [propext]
+'QualiaAbstraction.chain_b_isQ' depends on axioms: [propext]
+'QualiaAbstraction.chain_b_falsifierS' depends on axioms: [propext]
+'QualiaAbstraction.chain_b_not_isReal' depends on axioms: [propext]
+'QualiaAbstraction.falsifierS_does_not_refute_isQ' depends on axioms: [propext]
+'QualiaAbstraction.independence_2x2_single_model' depends on axioms: [propext]
+'QualiaAbstraction.independence_2x2' depends on axioms: [propext]
+'QualiaAbstraction.multiQ_extensional_equiv' depends on axioms: [propext]
+'QualiaAbstraction.multiQ_non_unique' depends on axioms: [propext]
+'QualiaAbstraction.cycle3_no_real' depends on axioms: [propext]
+'QualiaAbstractionV3.abs_ne' does not depend on any axioms
+'QualiaAbstractionV3.expr_refutes_reverse_abs' does not depend on any axioms
+'QualiaAbstractionV3.abs_asymm' does not depend on any axioms
+'QualiaAbstractionV3.falsifierS_refutes_real' does not depend on any axioms
+'QualiaAbstractionV3.X_isReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QualiaAbstractionV3.X_no_falsifierS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QualiaAbstractionV3.proper_part_falsified_by_S' does not depend on any axioms
+'QualiaAbstractionV3.proper_part_not_isReal' does not depend on any axioms
+'QualiaAbstractionV3.unique_real_in_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QualiaAbstractionV3.no_two_reals_in_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QualiaAbstractionV3.exists_real_in_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QualiaAbstractionV3.X_abstracts_L' does not depend on any axioms
+'QualiaAbstractionV3.L_not_isReal' does not depend on any axioms
+'QualiaAbstractionV3.L_not_isQ' does not depend on any axioms
+'QualiaAbstractionV3.X_isQ' does not depend on any axioms
+'QualiaAbstractionV3.two_bit_partial_lut_fails_total_system' does not depend on any axioms
+'QualiaAbstractionV3.X_is_complete_in_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QualiaAbstractionV3.proper_part_incomplete_in_X' does not depend on any axioms
+'QualiaAbstractionV3.contrapositive_L_handles_comp_refutes_eq_X' does not depend on any axioms
+'QualiaAbstractionV3.ablation_survival_refutes_abs' does not depend on any axioms
+'QualiaAbstractionV3.proper_part_removal_dep_on_X' does not depend on any axioms
+'QualiaAbstractionV3.totalToy_X_isReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QualiaAbstractionV3.totalToy_X_isQ' depends on axioms: [propext]
+'QualiaAbstractionV3.totalToy_part_falsified' depends on axioms: [propext]
+'QualiaAbstractionV3.totalToy_part_not_isReal' depends on axioms: [propext]
+'QualiaAbstractionV3.physicalTotal_also_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: Zero sorryAx detected across all theorems.
+```
+
+- **Zero `sorryAx`** across all **61 verified theorems** (35 in `QualiaAbstraction` v0.2 + 26 in `QualiaAbstractionV3` v0.3).
+- Classical choice (`Classical.choice`) appears only where case splitting (`by_cases`) over general `InX` / `Obj` equality is used (`X_isReal`, `unique_real_in_X`, etc.); every structural elimination lemma (`proper_part_falsified_by_S`, `X_isQ`, `two_bit_partial_lut_fails_total_system`, `contrapositive_L_handles_comp_refutes_eq_X`, `ablation_survival_refutes_abs`, `proper_part_removal_dep_on_X`) depends on **zero axioms**.
 
 ---
 
@@ -124,4 +192,4 @@ lake env lean AuditAxioms.lean
 - **AI-assisted formalization:** AI coding assistants translated the axioms and countermodels into Lean 4 syntax, maintained Lake/CI configuration, and executed axiom audits. All mathematical claims are verified directly by the Lean 4.16.0 kernel (`lake build` + `#print axioms`).
 - **External adversarial audits (`Player ≠ Referee`):**
   - v0.1 unedited audit report: [codex_audit_report.md](./codex_audit_report.md)
-  - v0.3 adversarial re-audit: *(pending Lean 4.16.0 CI verification)*
+  - v0.3 unedited re-audit report: [codex_audit_report_v3.md](./codex_audit_report_v3.md) — confirms v0.3 genuinely achieves internal `IsReal` existence/uniqueness and global `IsReal ∧ IsQ` uniqueness, while exposing new v0.3 kill-shots: (1) v0.2's partial LUT survives if `InX = {00, 01}`, (2) a **complete 2-bit star circuit** `Expr(a,z) = ¬a₁ ∧ ¬a₀ ∧ (z₁ ⊕ z₀)` satisfies all `TotalSystem` axioms, (3) `total_abstracts_parts` acts as a star-root fiat, (4) exterior `IsReal` leak & a 4-object `TotalSystem` (`X → B → L, X → L, E`) restoring global 2×2 `(IsQ, IsReal)` independence plus an internal `L → B → C → L` 3-cycle, (5) trivial auto-extension `SurvivesWithout a u := ¬ Expr u a`, and (6) the frontier admits not only `X = Q` vs. `X = P_total` but arbitrary finite star-rooted circuits.

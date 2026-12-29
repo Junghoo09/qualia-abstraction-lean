@@ -63,4 +63,12 @@ v0.2 코드는 수정 없이 그대로 유지되며 CI에서 v0.3과 함께 매�
 
 - 공리계 원안 설계 및 연구 방향은 저자(Junghoo Huh)가 수행했으며, Lean 4 형식화·CI 구성·공리 감사에 AI 도구의 지원을 받았습니다.
 - v0.1 적대적 감사 보고서 원문: [codex_audit_report.md](./codex_audit_report.md)
-- v0.3 적대적 재감사 보고서: *(Lean 4.16.0 CI 커널 검증 완료 후 추가 예정)*
+- v0.3 적대적 재감사 보고서 원문: [codex_audit_report_v3.md](./codex_audit_report_v3.md)
+  - **진정으로 개선된 점 (Pass):** `X` 내부 실재 존재·유일성, 전역 `IsReal ∧ IsQ` 유일성(`∀ a, (IsReal a ∧ IsQ a) ↔ a = X`), 실재가 전무한 모델 배제, 내부 2×2 독립성 배제.
+  - **Codex가 새로 찾아낸 v0.3 킬샷 (Kill-Shot):**
+    1. 기존 v0.2 2비트 부분 LUT도 `InX = {00, 01}`로 택하면 `TotalSystem`을 통과함.
+    2. **완전 2비트 스타 회로** `Expr(a,z) = ¬a₁ ∧ ¬a₀ ∧ (z₁ ⊕ z₀)` (`InX = {00, 01, 10}`)가 `TotalSystem`의 모든 공리와 `IsQ`, `IsReal`, `IsCompleteInX`, 전역 `IsReal ∧ IsQ` 유일성까지 통과함.
+    3. `total_abstracts_parts`의 Star-Root Fiat(지배적 루트 공리화).
+    4. 외부 `.ext`의 `IsReal` 누수 및 `X → B → L, X → L, E` 모델로 전역 2×2 `(IsQ, IsReal)` 독립성·`IsQ ∧ FalsifierS` 복원, 내부 `L → B → C → L` 3-사이클 허용.
+    5. `SurvivesWithout a u := ¬ Expr u a` 자동 확장에 의한 제거 테스트 자명화.
+    6. 열린 최전선이 `X = Q` vs `X = P_total` 둘로만 좁혀지지 않고 임의의 유한 스타 회로까지 모두 포함함.
