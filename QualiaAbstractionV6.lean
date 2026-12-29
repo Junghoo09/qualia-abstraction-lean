@@ -452,19 +452,20 @@ def noCompleteXPhysicalistModel : VerifiableSystem where
   L_inX := trivial
   expr_inX := fun _ _ _ => ⟨trivial, trivial⟩
   expr_irrefl := fun a => Nat.lt_irrefl a
-  abs_trans := fun _ _ _ h1 h2 =>
+  abs_trans := fun a _ _ h1 h2 =>
     ⟨Nat.lt_trans h2.1 h1.1,
-      fun hac => Nat.lt_irrefl _ (Nat.lt_trans h1.1 (Nat.lt_trans h2.1 hac))⟩
+      fun hac => Nat.lt_irrefl a (Nat.lt_trans hac (Nat.lt_trans h2.1 h1.1))⟩
   no_handle_exterior := fun _ _ _ _ h => h
   L_not_complete_inX := ⟨1, trivial, Nat.succ_ne_zero 0, Nat.not_lt_zero 1⟩
 
 theorem noCompleteXPhysicalistModel_no_completeX :
     ¬ HasCompleteX noCompleteXPhysicalistModel := by
   intro ⟨x, hx⟩
-  have hAbs : Abs noCompleteXPhysicalistModel (x + 1) x :=
-    ⟨Nat.lt_succ_self x,
-      fun h => Nat.lt_irrefl x (Nat.lt_trans (Nat.lt_succ_self x) h)⟩
-  exact hx.2.2 (x + 1) hAbs
+  let n : Nat := x
+  have hAbs : Abs noCompleteXPhysicalistModel (n + 1) n :=
+    ⟨Nat.lt_succ_self n,
+      fun h => Nat.lt_irrefl n (Nat.lt_trans (Nat.lt_succ_self n) h)⟩
+  exact hx.2.2 (n + 1) hAbs
 
 /-- Mechanical context realizing the physicalist escape: `MechanicalOnly` holds and
     `HasCompleteX → CanVerifyTotalX` holds (vacuously) because `¬ HasCompleteX`. -/
@@ -805,7 +806,7 @@ def qualiaRefutedBySModel : VerifiableSystem where
         cases h2 with
         | inl h3 => exact TriObj.noConfusion h3.1
         | inr h4 => exact TriObj.noConfusion h4.1
-  abs_trans := fun _ b _ h1 h2 => by
+  abs_trans := fun a b c h1 h2 => by
     cases b with
     | topX =>
       cases h1.1 with
@@ -822,14 +823,14 @@ def qualiaRefutedBySModel : VerifiableSystem where
         | inl hc => exact TriObj.noConfusion hc.1
         | inr hd => exact TriObj.noConfusion hd.1
     | candQ =>
-      have ha : _ = TriObj.topX := by
+      have ha : a = TriObj.topX := by
         cases h1.1 with
         | inl h1a => exact h1a.1
         | inr h1b =>
           cases h1b with
           | inl h1c => exact TriObj.noConfusion h1c.2
           | inr h1d => exact TriObj.noConfusion h1d.2
-      have hc : _ = TriObj.logicL := by
+      have hc : c = TriObj.logicL := by
         cases h2.1 with
         | inl h2a => exact TriObj.noConfusion h2a.1
         | inr h2b =>
