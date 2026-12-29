@@ -196,8 +196,8 @@ theorem eq_rec_inj_v5 {α β : Type} (h : α = β) {a b : α}
   subst h
   exact hab
 
-/-- Theorem 1 (Cantor Diagonalization on `InX`):
-    No sequence `g : Nat → sys.Obj` can surject onto `InX`. -/
+-- Theorem 1 (Cantor Diagonalization on `InX`):
+-- No sequence `g : Nat → sys.Obj` can surject onto `InX`.
 open Classical in
 theorem cantor_no_surj_nat_to_inX (sys : CantorBooleanTotalSystem) (g : Nat → sys.Obj) :
     ∃ w, sys.InX w ∧ ∀ n : Nat, g n ≠ w := by
@@ -228,9 +228,9 @@ theorem cantor_diagonal_unexpressible_in_L (sys : CantorBooleanTotalSystem) :
     match sys.L_countable_expr w hexpr with
     | ⟨n, hn⟩ => exact hw_not_enum n hn
 
-/-- Theorem 3 (`no_countable_model_of_v5`):
-    No `CantorBooleanTotalSystem` admits an injective map `sys.Obj → Nat`.
-    Simultaneously eliminates ALL finite and countably infinite substrates. -/
+-- Theorem 3 (`no_countable_model_of_v5`):
+-- No `CantorBooleanTotalSystem` admits an injective map `sys.Obj → Nat`.
+-- Simultaneously eliminates ALL finite and countably infinite substrates.
 open Classical in
 theorem no_countable_model_of_v5 (sys : CantorBooleanTotalSystem) (g : sys.Obj → Nat) :
     ¬ (∀ a b, g a = g b → a = b) := by
@@ -805,7 +805,6 @@ theorem decodeEven_joinCode (c1 c2 n : Nat) :
     rw [decodeEven_two_mul, Nat.testBit_or]
     unfold decodeEven
     simp [h1, h2]
-    cases Nat.testBit (c1 / 2) n <;> cases Nat.testBit (c2 / 2) n <;> simp
   · have h2' : c2 % 2 = 1 := by omega
     simp [h1, h2']
     rw [decodeEven_two_mul_add_one, Nat.testBit_xor, Nat.testBit_and]
@@ -1315,7 +1314,7 @@ noncomputable def v5BooleanModel : CantorBooleanTotalSystem where
     have hn_spec := Classical.choose_spec hm_spec
     have hm : Classical.choose hex = m := (v5Num_inj _ _ hn_spec.1).symm
     have hn : Classical.choose hm_spec = n := (v5Num_inj _ _ hn_spec.2).symm
-    exact congrArg v5Num (by rw [hm, hn])
+    exact congrArg v5Num (congr (congrArg Nat.add hm) hn)
   mul_hom := by
     intro m n
     unfold v5MulOp
@@ -1325,7 +1324,7 @@ noncomputable def v5BooleanModel : CantorBooleanTotalSystem where
     have hn_spec := Classical.choose_spec hm_spec
     have hm : Classical.choose hex = m := (v5Num_inj _ _ hn_spec.1).symm
     have hn : Classical.choose hm_spec = n := (v5Num_inj _ _ hn_spec.2).symm
-    exact congrArg v5Num (by rw [hm, hn])
+    exact congrArg v5Num (congr (congrArg Nat.mul hm) hn)
   embedSeq := v5EmbedSeq
   embedSeq_inX := fun _ => trivial
   embedSeq_inj := by
