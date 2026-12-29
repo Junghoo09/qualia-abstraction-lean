@@ -299,9 +299,9 @@ def totalToyModel : TotalSystem where
 theorem totalToy_X_isReal : IsReal totalToyModel .totalX := X_isReal totalToyModel
 theorem totalToy_X_isQ : IsQ totalToyModel .totalX := X_isQ totalToyModel
 theorem totalToy_part_falsified : FalsifierS totalToyModel .part :=
-  proper_part_falsified_by_S totalToyModel trivial (by decide)
+  proper_part_falsified_by_S totalToyModel trivial (by intro h; cases h)
 theorem totalToy_part_not_isReal : ¬ IsReal totalToyModel .part :=
-  proper_part_not_isReal totalToyModel trivial (by decide)
+  proper_part_not_isReal totalToyModel trivial (by intro h; cases h)
 
 /-- Honest Frontier Witness:
     Relabeling the unique origin `totalX` as `physUniverseTotal` (`P_total`) produces
