@@ -1,5 +1,6 @@
 import QualiaAbstraction
 import QualiaAbstractionV3
+import QualiaAbstractionV4
 
 -- =============================================================================
 -- v0.2: QualiaAbstraction (Minimal Relational System + Formal Negative Results)
@@ -79,3 +80,89 @@ import QualiaAbstractionV3
 #print axioms QualiaAbstractionV3.totalToy_part_falsified
 #print axioms QualiaAbstractionV3.totalToy_part_not_isReal
 #print axioms QualiaAbstractionV3.physicalTotal_also_valid
+
+-- =============================================================================
+-- v0.4: QualiaAbstractionV4 (InfiniteTotalSystem, Acyclicity, Ablation,
+--       Isomorphism Invariance, & Automorphism Symmetry Breaking)
+-- =============================================================================
+
+-- Goal 1.1: Pigeonhole Principle & Finite / Circuit Impossibility
+#print axioms QualiaAbstractionV4.no_inj_nat_to_fin
+#print axioms QualiaAbstractionV4.no_inj_to_fin_of_v4
+#print axioms QualiaAbstractionV4.no_finite_model_of_v4
+#print axioms QualiaAbstractionV4.bit2ToFin4_inj
+#print axioms QualiaAbstractionV4.no_2bit_circuit_model_of_v4
+#print axioms QualiaAbstractionV4.kBitToFin_inj
+#print axioms QualiaAbstractionV4.no_kbit_circuit_model_of_v4
+
+-- Goal 1.2: Strict Transitivity & Universal Acyclicity
+#print axioms QualiaAbstractionV4.abs_ne
+#print axioms QualiaAbstractionV4.expr_refutes_reverse_abs
+#print axioms QualiaAbstractionV4.abs_asymm
+#print axioms QualiaAbstractionV4.abs_trans_thm
+#print axioms QualiaAbstractionV4.no_cycle2
+#print axioms QualiaAbstractionV4.no_cycle3
+#print axioms QualiaAbstractionV4.absPath_implies_abs
+#print axioms QualiaAbstractionV4.no_abs_cycle
+
+-- Goal 1.3: Non-Trivial Causal Ablation
+#print axioms QualiaAbstractionV4.ablation_survival_refutes_abs
+#print axioms QualiaAbstractionV4.self_does_not_survive_removal
+#print axioms QualiaAbstractionV4.removal_dep_transitive
+#print axioms QualiaAbstractionV4.proper_part_removal_dep_on_X
+#print axioms QualiaAbstractionV4.code_depends_on_L_and_X
+#print axioms QualiaAbstractionV4.trivial_not_expr_fails_ablation
+
+-- Goal 1.4: Domain-Scoped IsRealInX, Global Uniqueness, & Tight IsQ Analysis
+#print axioms QualiaAbstractionV4.falsifierS_refutes_realInX
+#print axioms QualiaAbstractionV4.realInX_iff_inX_and_not_falsifierS
+#print axioms QualiaAbstractionV4.exterior_not_isRealInX
+#print axioms QualiaAbstractionV4.X_isRealInX
+#print axioms QualiaAbstractionV4.X_no_falsifierS
+#print axioms QualiaAbstractionV4.proper_part_falsified_by_S
+#print axioms QualiaAbstractionV4.proper_part_not_isRealInX
+#print axioms QualiaAbstractionV4.unique_real_in_X
+#print axioms QualiaAbstractionV4.isRealInX_iff_X
+#print axioms QualiaAbstractionV4.no_two_reals_in_X
+#print axioms QualiaAbstractionV4.exists_real_in_X
+#print axioms QualiaAbstractionV4.X_abstracts_L
+#print axioms QualiaAbstractionV4.X_abstracts_code
+#print axioms QualiaAbstractionV4.L_not_isRealInX
+#print axioms QualiaAbstractionV4.L_not_isQ
+#print axioms QualiaAbstractionV4.X_isQ
+#print axioms QualiaAbstractionV4.isQ_implies_inX
+#print axioms QualiaAbstractionV4.external_not_isQ
+#print axioms QualiaAbstractionV4.global_isRealInX_and_isQ_iff_X
+#print axioms QualiaAbstractionV4.isQ_and_no_falsifierS_iff_X
+#print axioms QualiaAbstractionV4.falsifierS_refutes_eq_X
+#print axioms QualiaAbstractionV4.X_is_complete_in_X
+#print axioms QualiaAbstractionV4.proper_part_incomplete_in_X
+#print axioms QualiaAbstractionV4.contrapositive_L_handles_comp_refutes_eq_X
+#print axioms QualiaAbstractionV4.no_proper_above_L_makes_isQ_iff_X
+
+-- Goal 1.5: Constructive Infinite Consistency Model & Honest Bridge Witness
+#print axioms QualiaAbstractionV4.infModel_X_isRealInX
+#print axioms QualiaAbstractionV4.infModel_X_isQ
+#print axioms QualiaAbstractionV4.infModel_ext_not_isRealInX
+#print axioms QualiaAbstractionV4.infModel_code_falsified
+#print axioms QualiaAbstractionV4.intermediate_bridge_isQ_and_falsified
+
+-- Goal 2.1: Structural Isomorphism Invariance & Q vs P_total Showdown
+#print axioms QualiaAbstractionV4.iso_toFun_inj
+#print axioms QualiaAbstractionV4.iso_toFun_surj
+#print axioms QualiaAbstractionV4.iso_preserves_Abs
+#print axioms QualiaAbstractionV4.iso_preserves_FalsifierS
+#print axioms QualiaAbstractionV4.iso_preserves_IsRealInX
+#print axioms QualiaAbstractionV4.iso_preserves_IsQ
+#print axioms QualiaAbstractionV4.iso_preserves_IsCompleteInX
+#print axioms QualiaAbstractionV4.iso_preserves_all_predicates
+#print axioms QualiaAbstractionV4.phenomenal_physical_iso_indistinguishable
+#print axioms QualiaAbstractionV4.non_iso_separation_necessary
+
+-- Goal 2.2: Non-Circular Automorphism Symmetry Breaking
+#print axioms QualiaAbstractionV4.plain_auto_preserves_Abs
+#print axioms QualiaAbstractionV4.plain_auto_preserves_IsRealInX
+#print axioms QualiaAbstractionV4.plain_auto_fixes_X
+#print axioms QualiaAbstractionV4.automorphism_transitivity_refutes_total_system
+#print axioms QualiaAbstractionV4.homogeneous_int_order_cannot_be_total_system
+#print axioms QualiaAbstractionV4.symmetry_break_eliminates_symmetric_origin
