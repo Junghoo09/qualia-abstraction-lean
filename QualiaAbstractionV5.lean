@@ -198,6 +198,7 @@ theorem eq_rec_inj_v5 {α β : Type} (h : α = β) {a b : α}
 
 /-- Theorem 1 (Cantor Diagonalization on `InX`):
     No sequence `g : Nat → sys.Obj` can surject onto `InX`. -/
+open Classical in
 theorem cantor_no_surj_nat_to_inX (sys : CantorBooleanTotalSystem) (g : Nat → sys.Obj) :
     ∃ w, sys.InX w ∧ ∀ n : Nat, g n ≠ w := by
   let diag : Nat → Bool := fun n =>
@@ -230,6 +231,7 @@ theorem cantor_diagonal_unexpressible_in_L (sys : CantorBooleanTotalSystem) :
 /-- Theorem 3 (`no_countable_model_of_v5`):
     No `CantorBooleanTotalSystem` admits an injective map `sys.Obj → Nat`.
     Simultaneously eliminates ALL finite and countably infinite substrates. -/
+open Classical in
 theorem no_countable_model_of_v5 (sys : CantorBooleanTotalSystem) (g : sys.Obj → Nat) :
     ¬ (∀ a b, g a = g b → a = b) := by
   intro hinj
@@ -471,9 +473,9 @@ theorem derivedX_isRealInX : IsRealInX sys sys.derivedX := by
   · exact abs_ne_v5 sys hu heq
   · exact abs_asymm_v5 sys (total_abstracts_parts_derived sys hu_inX heq) hu
 
-theorem unique_real_inX_v5 {a : sys.Obj} (h : IsRealInX sys a) : a = sys.derivedX := by
-  by_contra hne
-  exact h.2 sys.derivedX (total_abstracts_parts_derived sys h.1 hne)
+theorem unique_real_inX_v5 {a : sys.Obj} (h : IsRealInX sys a) : a = sys.derivedX :=
+  Classical.byContradiction (fun hne =>
+    h.2 sys.derivedX (total_abstracts_parts_derived sys h.1 hne))
 
 theorem isRealInX_iff_derivedX (a : sys.Obj) : IsRealInX sys a ↔ a = sys.derivedX :=
   ⟨unique_real_inX_v5 sys, fun heq => heq ▸ derivedX_isRealInX sys⟩
@@ -491,10 +493,9 @@ theorem exterior_not_isRealInX_v5 {e : sys.Obj} (he : ¬ sys.InX e) : ¬ IsRealI
 theorem isCompleteInX_iff_derivedX (a : sys.Obj) : IsCompleteInX sys a ↔ a = sys.derivedX := by
   constructor
   · intro ⟨ha_inX, hall⟩
-    by_contra hne
-    have h1 : sys.Expr a sys.derivedX := hall sys.derivedX (derivedX_inX sys) (Ne.symm hne)
-    have h2 : Abs sys sys.derivedX a := total_abstracts_parts_derived sys ha_inX hne
-    exact h2.2 h1
+    exact Classical.byContradiction (fun hne =>
+      (total_abstracts_parts_derived sys ha_inX hne).2
+        (hall sys.derivedX (derivedX_inX sys) (Ne.symm hne)))
   · intro heq
     subst heq
     exact ⟨derivedX_inX sys, fun y hy hne => (total_abstracts_parts_derived sys hy hne).1⟩
@@ -512,8 +513,8 @@ theorem isTotalQ_iff_derivedX (a : sys.Obj) : IsTotalQ sys a ↔ a = sys.derived
   constructor
   · intro ⟨⟨_, _, habs⟩, hcomp_ext⟩
     have ha_inX : sys.InX a := (sys.expr_inX a sys.L habs.1).1
-    by_contra hne
-    exact hcomp_ext (sys.proper_part_comp_inX a ha_inX hne)
+    exact Classical.byContradiction (fun hne =>
+      hcomp_ext (sys.proper_part_comp_inX a ha_inX hne))
   · intro heq
     subst heq
     exact derivedX_isTotalQ sys
@@ -612,9 +613,8 @@ theorem dep_monotone_partOf_partial {a b c : sys.Obj}
     (ha : sys.InX a) (hb : sys.InX b) (hc : sys.InX c)
     (hdep : ¬ SurvivesPartial sys a b) (hbc : sys.PartOf b c) :
     ¬ SurvivesPartial sys a c := by
-  have hrem_bot : sys.remove a b = sys.bot := by
-    by_contra hne
-    exact hdep ⟨ha, hb, hne⟩
+  have hrem_bot : sys.remove a b = sys.bot :=
+    Classical.byContradiction (fun hne => hdep ⟨ha, hb, hne⟩)
   have hab : sys.PartOf a b := by
     have hcov := sys.remove_covers a b ha hb
     rw [hrem_bot, join_bot_left sys hb] at hcov
@@ -777,13 +777,11 @@ theorem decodeEven_negCode (c n : Nat) : decodeEven (negCode c) n ↔ ¬ decodeE
   by_cases h0 : c % 2 = 0
   · have h1 : (c + 1) % 2 = 1 := by omega
     have hd : (c + 1) / 2 = c / 2 := by omega
-    simp only [h0, h1, hd, beq_self_eq_true, ↓reduceIte]
-    cases hb : Nat.testBit (c / 2) n <;> simp
+    simp [h0, h1, hd]
   · have h1 : c % 2 = 1 := by omega
     have h2 : (c - 1) % 2 = 0 := by omega
     have hd : (c - 1) / 2 = c / 2 := by omega
-    simp only [h1, h2, hd]
-    cases hb : Nat.testBit (c / 2) n <;> simp
+    simp [h1, h2, hd]
 
 def joinCode (c1 c2 : Nat) : Nat :=
   let m1 := c1 / 2
@@ -803,29 +801,29 @@ theorem decodeEven_joinCode (c1 c2 n : Nat) :
     decodeEven (joinCode c1 c2) n ↔ decodeEven c1 n ∨ decodeEven c2 n := by
   unfold joinCode
   by_cases h1 : c1 % 2 = 0 <;> by_cases h2 : c2 % 2 = 0
-  · simp only [h1, h2, beq_self_eq_true, ↓reduceIte]
+  · simp [h1, h2]
     rw [decodeEven_two_mul, Nat.testBit_or]
     unfold decodeEven
-    simp only [h1, h2, beq_self_eq_true, ↓reduceIte]
+    simp [h1, h2]
     cases Nat.testBit (c1 / 2) n <;> cases Nat.testBit (c2 / 2) n <;> simp
   · have h2' : c2 % 2 = 1 := by omega
-    simp only [h1, h2', beq_self_eq_true, ↓reduceIte]
+    simp [h1, h2']
     rw [decodeEven_two_mul_add_one, Nat.testBit_xor, Nat.testBit_and]
     unfold decodeEven
-    simp only [h1, h2', beq_self_eq_true, ↓reduceIte]
+    simp [h1, h2']
     cases Nat.testBit (c1 / 2) n <;> cases Nat.testBit (c2 / 2) n <;> simp
   · have h1' : c1 % 2 = 1 := by omega
-    simp only [h1', h2, beq_self_eq_true, ↓reduceIte]
+    simp [h1', h2]
     rw [decodeEven_two_mul_add_one, Nat.testBit_xor, Nat.testBit_and]
     unfold decodeEven
-    simp only [h1', h2, beq_self_eq_true, ↓reduceIte]
+    simp [h1', h2]
     cases Nat.testBit (c1 / 2) n <;> cases Nat.testBit (c2 / 2) n <;> simp
   · have h1' : c1 % 2 = 1 := by omega
     have h2' : c2 % 2 = 1 := by omega
-    simp only [h1', h2']
+    simp [h1', h2']
     rw [decodeEven_two_mul_add_one, Nat.testBit_and]
     unfold decodeEven
-    simp only [h1', h2']
+    simp [h1', h2']
     cases Nat.testBit (c1 / 2) n <;> cases Nat.testBit (c2 / 2) n <;> simp
 
 /-- Elements of the uncountable Boolean algebra `FinCofinEven × PowersetOdd`. -/
@@ -900,13 +898,8 @@ def v5MeetSet (s t : V5Set) : V5Set where
           | Or.inl h1 => exact h1 ((hc1 n).mp hs)
           | Or.inr h2 => exact h2 ((hc2 n).mp ht)
         · intro hnor
-          constructor
-          · apply (hc1 n).mpr
-            by_contra h1
-            exact hnor (Or.inl h1)
-          · apply (hc2 n).mpr
-            by_contra h2
-            exact hnor (Or.inr h2)⟩
+          exact ⟨(hc1 n).mpr (Classical.byContradiction (fun h1 => hnor (Or.inl h1))),
+                 (hc2 n).mpr (Classical.byContradiction (fun h2 => hnor (Or.inr h2)))⟩⟩
 
 def v5RemoveSet (s t : V5Set) : V5Set :=
   v5MeetSet s (v5NegSet t)
@@ -1121,14 +1114,19 @@ noncomputable def v5BooleanModel : CantorBooleanTotalSystem where
     cases a <;> simp [v5InX, v5Rem] at ha ⊢
   join_rem_covers := by
     intro a c ha hc
-    cases a <;> cases c <;> simp [v5InX] at ha hc
-    refine ⟨fun n _ => ?_, fun n _ => ?_⟩
-    · by_cases h : _
-      · exact Or.inl h
-      · exact Or.inr h
-    · by_cases h : _
-      · exact Or.inl h
-      · exact Or.inr h
+    cases a with
+    | none => exact False.elim ha
+    | some s =>
+      cases c with
+      | none => exact False.elim hc
+      | some _ =>
+        refine ⟨fun n _ => ?_, fun n _ => ?_⟩
+        · by_cases h : s.evenP n
+          · exact Or.inl h
+          · exact Or.inr h
+        · by_cases h : s.oddP n
+          · exact Or.inl h
+          · exact Or.inr h
   remove := v5Remove
   remove_inX := by
     intro a u ha hu
@@ -1152,14 +1150,19 @@ noncomputable def v5BooleanModel : CantorBooleanTotalSystem where
       · intro h; exact False.elim h
   remove_covers := by
     intro a u ha hu
-    cases a <;> cases u <;> simp [v5InX] at ha hu
-    refine ⟨fun n h => ?_, fun n h => ?_⟩
-    · by_cases ht : _
-      · exact Or.inr ht
-      · exact Or.inl ⟨h, ht⟩
-    · by_cases ht : _
-      · exact Or.inr ht
-      · exact Or.inl ⟨h, ht⟩
+    cases a with
+    | none => exact False.elim ha
+    | some _ =>
+      cases u with
+      | none => exact False.elim hu
+      | some t =>
+        refine ⟨fun n h => ?_, fun n h => ?_⟩
+        · by_cases ht : t.evenP n
+          · exact Or.inr ht
+          · exact Or.inl ⟨h, ht⟩
+        · by_cases ht : t.oddP n
+          · exact Or.inr ht
+          · exact Or.inl ⟨h, ht⟩
   Expr := v5Expr
   Handle := v5Handle
   val := v5Val
@@ -1262,6 +1265,7 @@ noncomputable def v5BooleanModel : CantorBooleanTotalSystem where
           apply ht
           apply V5Set_ext
           · intro n
+            show t.evenP n ↔ decodeEven 1 n
             rw [decodeEven_one]
             refine ⟨fun _ => trivial, fun _ => ?_⟩
             by_cases hte : t.evenP n
@@ -1309,9 +1313,9 @@ noncomputable def v5BooleanModel : CantorBooleanTotalSystem where
     rw [dif_pos hex]
     have hm_spec := Classical.choose_spec hex
     have hn_spec := Classical.choose_spec hm_spec
-    have hm : m = Classical.choose hex := v5Num_inj _ _ hn_spec.1
-    have hn : n = Classical.choose hm_spec := v5Num_inj _ _ hn_spec.2
-    rw [← hm, ← hn]
+    have hm : Classical.choose hex = m := (v5Num_inj _ _ hn_spec.1).symm
+    have hn : Classical.choose hm_spec = n := (v5Num_inj _ _ hn_spec.2).symm
+    exact congrArg v5Num (by rw [hm, hn])
   mul_hom := by
     intro m n
     unfold v5MulOp
@@ -1319,9 +1323,9 @@ noncomputable def v5BooleanModel : CantorBooleanTotalSystem where
     rw [dif_pos hex]
     have hm_spec := Classical.choose_spec hex
     have hn_spec := Classical.choose_spec hm_spec
-    have hm : m = Classical.choose hex := v5Num_inj _ _ hn_spec.1
-    have hn : n = Classical.choose hm_spec := v5Num_inj _ _ hn_spec.2
-    rw [← hm, ← hn]
+    have hm : Classical.choose hex = m := (v5Num_inj _ _ hn_spec.1).symm
+    have hn : Classical.choose hm_spec = n := (v5Num_inj _ _ hn_spec.2).symm
+    exact congrArg v5Num (by rw [hm, hn])
   embedSeq := v5EmbedSeq
   embedSeq_inX := fun _ => trivial
   embedSeq_inj := by
@@ -1382,14 +1386,15 @@ theorem intermediate_part_can_be_local_isQ :
     unfold v5Handle v5Comp
     simp only [hB_ne_top, ↓reduceIte]
     intro ⟨_, _, hpart⟩
-    have h0 : 1 ≤ 0 := hpart.2 0 (by omega)
+    have hnot : ¬ bridgeSet.oddP 0 := by show ¬ (1 ≤ 0); omega
+    have h0 : 1 ≤ 0 := hpart.2 0 hnot
     omega
   have habs : Abs v5BooleanModel (some bridgeSet) v5BooleanModel.L := by
     have hne : (some logicSet : V5Obj) ≠ some bridgeSet := by
       intro h
       have hs : logicSet = bridgeSet := Option.some.inj h
       have ho : logicSet.oddP 1 = bridgeSet.oddP 1 := congrArg (fun s => s.oddP 1) hs
-      have h1 : bridgeSet.oddP 1 := by omega
+      have h1 : bridgeSet.oddP 1 := by show 1 ≤ 1; omega
       rw [← ho] at h1
       exact h1
     exact v5BooleanModel.proper_part_abstracted (some logicSet) (some bridgeSet) trivial trivial
@@ -1570,33 +1575,33 @@ def transportV5System (s : CantorBooleanTotalSystem) {β : Type}
     rw [hright, hright] at h'
     exact h'
   partOf_trans := fun x y z hxy hyz => s.partOf_trans (ofB x) (ofB y) (ofB z) hxy hyz
-  L_inX := by rw [hleft]; exact s.L_inX
-  bot_inX := by rw [hleft]; exact s.bot_inX
-  bot_ne_L := fun h => s.bot_ne_L (by have h' := congrArg ofB h; rw [hleft, hleft] at h'; exact h')
-  bot_le := fun x hx => by rw [hleft]; exact s.bot_le (ofB x) hx
+  L_inX := by simp only [hleft]; exact s.L_inX
+  bot_inX := by simp only [hleft]; exact s.bot_inX
+  bot_ne_L := fun h => s.bot_ne_L (by have h' := congrArg ofB h; simp only [hleft] at h'; exact h')
+  bot_le := fun x hx => by simp only [hleft]; exact s.bot_le (ofB x) hx
   join := fun x y => toB (s.join (ofB x) (ofB y))
   meet := fun x y => toB (s.meet (ofB x) (ofB y))
-  join_inX := fun x y hx hy => by rw [hleft]; exact s.join_inX (ofB x) (ofB y) hx hy
-  le_join_left := fun x y hx hy => by rw [hleft]; exact s.le_join_left (ofB x) (ofB y) hx hy
-  le_join_right := fun x y hx hy => by rw [hleft]; exact s.le_join_right (ofB x) (ofB y) hx hy
+  join_inX := fun x y hx hy => by simp only [hleft]; exact s.join_inX (ofB x) (ofB y) hx hy
+  le_join_left := fun x y hx hy => by simp only [hleft]; exact s.le_join_left (ofB x) (ofB y) hx hy
+  le_join_right := fun x y hx hy => by simp only [hleft]; exact s.le_join_right (ofB x) (ofB y) hx hy
   join_le := fun x y z hx hy hz hxz hyz => by
-    rw [hleft]; exact s.join_le (ofB x) (ofB y) (ofB z) hx hy hz hxz hyz
-  meet_inX := fun x y hx hy => by rw [hleft]; exact s.meet_inX (ofB x) (ofB y) hx hy
-  meet_le_left := fun x y hx hy => by rw [hleft]; exact s.meet_le_left (ofB x) (ofB y) hx hy
-  meet_le_right := fun x y hx hy => by rw [hleft]; exact s.meet_le_right (ofB x) (ofB y) hx hy
+    simp only [hleft]; exact s.join_le (ofB x) (ofB y) (ofB z) hx hy hz hxz hyz
+  meet_inX := fun x y hx hy => by simp only [hleft]; exact s.meet_inX (ofB x) (ofB y) hx hy
+  meet_le_left := fun x y hx hy => by simp only [hleft]; exact s.meet_le_left (ofB x) (ofB y) hx hy
+  meet_le_right := fun x y hx hy => by simp only [hleft]; exact s.meet_le_right (ofB x) (ofB y) hx hy
   le_meet := fun x y z hx hy hz hzx hzy => by
-    rw [hleft]; exact s.le_meet (ofB x) (ofB y) (ofB z) hx hy hz hzx hzy
+    simp only [hleft]; exact s.le_meet (ofB x) (ofB y) (ofB z) hx hy hz hzx hzy
   rem := fun x => toB (s.rem (ofB x))
-  rem_inX := fun x hx => by rw [hleft]; exact s.rem_inX (ofB x) hx
+  rem_inX := fun x hx => by simp only [hleft]; exact s.rem_inX (ofB x) hx
   join_rem_covers := fun x z hx hz => by
-    rw [hleft, hleft]; exact s.join_rem_covers (ofB x) (ofB z) hx hz
+    simp only [hleft]; exact s.join_rem_covers (ofB x) (ofB z) hx hz
   remove := fun x y => toB (s.remove (ofB x) (ofB y))
-  remove_inX := fun x y hx hy => by rw [hleft]; exact s.remove_inX (ofB x) (ofB y) hx hy
-  remove_le := fun x y hx hy => by rw [hleft]; exact s.remove_le (ofB x) (ofB y) hx hy
+  remove_inX := fun x y hx hy => by simp only [hleft]; exact s.remove_inX (ofB x) (ofB y) hx hy
+  remove_le := fun x y hx hy => by simp only [hleft]; exact s.remove_le (ofB x) (ofB y) hx hy
   remove_disjoint := fun x y hx hy => by
-    rw [hleft]; exact congrArg toB (s.remove_disjoint (ofB x) (ofB y) hx hy)
+    simp only [hleft]; exact congrArg toB (s.remove_disjoint (ofB x) (ofB y) hx hy)
   remove_covers := fun x y hx hy => by
-    rw [hleft, hleft]; exact s.remove_covers (ofB x) (ofB y) hx hy
+    simp only [hleft]; exact s.remove_covers (ofB x) (ofB y) hx hy
   Expr := fun x y => s.Expr (ofB x) (ofB y)
   Handle := fun x y => s.Handle (ofB x) (ofB y)
   val := fun x => toB (s.val (ofB x))
@@ -1606,83 +1611,83 @@ def transportV5System (s : CantorBooleanTotalSystem) {β : Type}
   expr_implies_partOf := fun x y h => s.expr_implies_partOf (ofB x) (ofB y) h
   proper_part_abstracted := fun x y hx hy hpart hne =>
     s.proper_part_abstracted (ofB x) (ofB y) hx hy hpart (fun h => hne (by
-      have h' := congrArg toB h; rw [hright, hright] at h'; exact h'))
-  val_inX := fun x hx => by rw [hleft]; exact s.val_inX (ofB x) hx
+      have h' := congrArg toB h; simp only [hright] at h'; exact h'))
+  val_inX := fun x hx => by simp only [hleft]; exact s.val_inX (ofB x) hx
   val_X := by
-    rw [hleft, hleft, hleft, hleft]
+    simp only [hleft]
     exact congrArg toB s.val_X
   val_nonconstant := by
     match s.val_nonconstant with
     | ⟨a, ha, hne⟩ =>
-      refine ⟨toB a, by rw [hleft]; exact ha, ?_⟩
+      refine ⟨toB a, by simp only [hleft]; exact ha, ?_⟩
       intro h
       have h' := congrArg ofB h
-      rw [hleft, hleft, hleft, hleft, hleft] at h'
+      simp only [hleft] at h'
       exact hne h'
   val_nonidentity := by
     match s.val_nonidentity with
     | ⟨a, ha, hne⟩ =>
-      refine ⟨toB a, by rw [hleft]; exact ha, ?_⟩
+      refine ⟨toB a, by simp only [hleft]; exact ha, ?_⟩
       intro h
       have h' := congrArg ofB h
-      rw [hleft, hleft, hleft] at h'
+      simp only [hleft] at h'
       exact hne h'
   val_monotone := fun x y hx hy hpart => by
-    rw [hleft, hleft]; exact s.val_monotone (ofB x) (ofB y) hx hy hpart
-  val_contractive := fun x hx => by rw [hleft]; exact s.val_contractive (ofB x) hx
+    simp only [hleft]; exact s.val_monotone (ofB x) (ofB y) hx hy hpart
+  val_contractive := fun x hx => by simp only [hleft]; exact s.val_contractive (ofB x) hx
   comp_X_exterior := by
-    rw [hleft, hleft, hleft, hleft]
+    simp only [hleft]
     exact s.comp_X_exterior
   proper_part_comp_inX := fun x hx hne => by
-    rw [hleft]
+    simp only [hleft]
     apply s.proper_part_comp_inX (ofB x) hx
     intro h
     apply hne
     have h' := congrArg toB h
-    rw [hright] at h'
-    rw [hleft, hleft, hleft]
+    simp only [hright] at h'
+    simp only [hleft]
     exact h'
   X_not_handle_comp_X := by
-    rw [hleft, hleft, hleft, hleft, hleft]
+    simp only [hleft]
     exact s.X_not_handle_comp_X
   L_not_handle_comp_L := by
-    rw [hleft, hleft]
+    simp only [hleft]
     exact s.L_not_handle_comp_L
   expr_not_comp := fun x y hex hcomp =>
     s.expr_not_comp (ofB x) (ofB y) hex (by
-      have h' := congrArg ofB hcomp; rw [hleft] at h'; exact h')
+      have h' := congrArg ofB hcomp; simp only [hleft] at h'; exact h')
   overlap_witness := by
     match s.overlap_witness with
     | ⟨s1, s2, hs1, hs2, hn12, hn21, hndisj⟩ =>
-      refine ⟨toB s1, toB s2, by rw [hleft]; exact hs1, by rw [hleft]; exact hs2,
-              by rw [hleft, hleft]; exact hn12, by rw [hleft, hleft]; exact hn21, ?_⟩
+      refine ⟨toB s1, toB s2, by simp only [hleft]; exact hs1, by simp only [hleft]; exact hs2,
+              by simp only [hleft]; exact hn12, by simp only [hleft]; exact hn21, ?_⟩
       intro h
       have h' := congrArg ofB h
-      rw [hleft, hleft, hleft, hleft] at h'
+      simp only [hleft] at h'
       exact hndisj h'
   num := fun n => toB (s.num n)
-  num_inX := fun n => by rw [hleft]; exact s.num_inX n
-  num_partOf_L := fun n => by rw [hleft, hleft]; exact s.num_partOf_L n
+  num_inX := fun n => by simp only [hleft]; exact s.num_inX n
+  num_partOf_L := fun n => by simp only [hleft]; exact s.num_partOf_L n
   num_ne_L := fun n h => s.num_ne_L n (by
-    have h' := congrArg ofB h; rw [hleft, hleft] at h'; exact h')
+    have h' := congrArg ofB h; simp only [hleft] at h'; exact h')
   num_inj := fun i j h => s.num_inj i j (by
-    have h' := congrArg ofB h; rw [hleft, hleft] at h'; exact h')
+    have h' := congrArg ofB h; simp only [hleft] at h'; exact h')
   addOp := fun x y => toB (s.addOp (ofB x) (ofB y))
   mulOp := fun x y => toB (s.mulOp (ofB x) (ofB y))
-  add_hom := fun m n => by rw [hleft, hleft]; exact congrArg toB (s.add_hom m n)
-  mul_hom := fun m n => by rw [hleft, hleft]; exact congrArg toB (s.mul_hom m n)
+  add_hom := fun m n => by simp only [hleft]; exact congrArg toB (s.add_hom m n)
+  mul_hom := fun m n => by simp only [hleft]; exact congrArg toB (s.mul_hom m n)
   embedSeq := fun f => toB (s.embedSeq f)
-  embedSeq_inX := fun f => by rw [hleft]; exact s.embedSeq_inX f
+  embedSeq_inX := fun f => by simp only [hleft]; exact s.embedSeq_inX f
   embedSeq_inj := fun f g h => s.embedSeq_inj f g (by
-    have h' := congrArg ofB h; rw [hleft, hleft] at h'; exact h')
+    have h' := congrArg ofB h; simp only [hleft] at h'; exact h')
   enumL := fun n => toB (s.enumL n)
   L_countable_expr := fun x hexpr => by
-    rw [hleft] at hexpr
+    simp only [hleft] at hexpr
     match s.L_countable_expr (ofB x) hexpr with
     | ⟨n, hn⟩ =>
       refine ⟨n, ?_⟩
       have h' := congrArg toB hn
-      rw [hright] at h'
+      simp only [hright] at h'
       exact h'
 
 /-- Distinct nominal wrapper types for the phenomenal (`Q`) and physical (`P_total`) uncountable models. -/
@@ -1963,7 +1968,7 @@ theorem anti_illusionist_grounding_forces_immediate_X {sys : CantorBooleanTotalS
       exact heq ▸ hw_imm
 
 /-- Model 1 over `v5BooleanModel`: Functional / Zombie Illusionist layer (seeming without immediacy). -/
-def functionalIllusionLayer : EpistemicLayer v5BooleanModel where
+noncomputable def functionalIllusionLayer : EpistemicLayer v5BooleanModel where
   Seems := fun a => a = v5BooleanModel.L
   Immediate := fun _ => False
 
@@ -1978,7 +1983,7 @@ theorem functional_illusion_v5_consistent :
    fun h => anti_illusionist_grounding_refutes_zombie functionalIllusionLayer h (fun _ _ f => f)⟩
 
 /-- Model 2 over `v5BooleanModel`: Phenomenally grounded layer (`Immediate a ↔ a = derivedX`). -/
-def phenomenalGroundedLayer : EpistemicLayer v5BooleanModel where
+noncomputable def phenomenalGroundedLayer : EpistemicLayer v5BooleanModel where
   Seems := fun a => a = v5BooleanModel.L
   Immediate := fun a => a = v5BooleanModel.derivedX
 
