@@ -1,8 +1,9 @@
 /-!
-# Qualia Abstraction Axioms v0.6 — Piece #3 Restored (`VerifiableSystem`),
+# Qualia Abstraction Axioms v0.6.1 — Piece #3 Restored (`VerifiableSystem`),
 # Cardinality-Free Breuer–Wolpert Self-Verification Impossibility,
-# Dawn Synthesis Dilemma vs. Physicalist Escape, and Two-Sided `FalsifierS`
-# Falsifiability with Anesthesia Correlation Non-Sufficiency
+# Dawn Synthesis Dilemma vs. Physicalist Escape, Two-Sided `FalsifierS`
+# Falsifiability with Anesthesia Correlation Non-Sufficiency, and the
+# Structural Physicalism Trilemma
 # (Pure Lean 4.16.0 Core / `Init` only, 0 `sorryAx`, 0 `private` theorems)
 
 Every theorem in this file is public (`0` private theorems) and audited via `#print axioms`
@@ -45,6 +46,22 @@ issues surfaced by external audits of v0.5 (`codex_audit_report_v5.md`):
    - Proves `Q_is_genuinely_falsifiable_by_S`: a non-trivial candidate `Q` (`InX Q ∧ Abs Q L`)
      survives as `IsCompleteTotalOrigin` when `S` is absent, and is refuted immediately when
      some `u` witnesses `S_TriggeredBy sys u Q`.
+5. **Structural Physicalism Trilemma (v0.6.1, Zero Extra Axioms):**
+   - Formalizes three formal obstructions inside `VerifiableSystem` + `MechanicalContext`
+     (with explicit bridge premise `HasCompleteX sys → ctx.CanVerifyTotalX`):
+     - Branch 1 (`trilemma_branch1_strong_physicalism_refuted`): `HasCompleteX ∧ MechanicalOnly`
+       is inconsistent by `breuer_wolpert_no_total_self_verification`.
+     - Branch 2 (`trilemma_branch2_exterior_cannot_trigger_S`): any exterior object `e ∉ InX`
+       can neither be handled from `InX` nor trigger `S_TriggeredBy sys e Q`.
+     - Branch 3 (`trilemma_branch3_tool_of_L_cannot_trigger_S`): given only `Abs sys Q sys.L`
+       (without assuming `IsCompleteTotalOrigin sys Q`), neither `L` itself nor any model/tool
+       abstracted by `L` (`IsToolOfL sys u`) can trigger `S_TriggeredBy sys u Q`.
+   - `physicalism_trilemma_necessary_path` and `physicalism_trilemma_master` combine these
+     into the necessary condition for any genuine refuter `u` of `Q` (`InX u ∧ ¬ IsToolOfL u ∧
+     ConditionA ∧ ConditionB`). This is a formal structural trilemma within `VerifiableSystem`
+     + `CompleteRequiresVerify`; it does not prove real-world consciousness and explicitly
+     leaves open both whether `HasCompleteX` holds and whether a non-`L`-tool internal `u`
+     triggers `S` (witnessed constructively by `qualiaRefuted_topX_satisfies_necessary_path`).
 -/
 
 namespace QualiaAbstractionV6
@@ -937,5 +954,95 @@ theorem Q_is_genuinely_falsifiable_by_S :
     qualiaRefuted_candQ_abstracts_L,
     qualiaRefuted_S_triggered,
     qualiaRefuted_candQ_not_complete⟩⟩
+
+-- =============================================================================
+-- Section 5: Structural Physicalism Trilemma — 3 Retreats Sealed (v0.6.1)
+--            (Zero Extra Axioms, Zero Fiat; Pure Consequences of Sections 1–4)
+-- =============================================================================
+
+/-- An object `u` is a tool of internal logic/mathematics `L` if it is either `L`
+    itself or strictly abstracted inside `L` (`Abs sys sys.L u`). -/
+def IsToolOfL (sys : VerifiableSystem) (u : sys.Obj) : Prop :=
+  u = sys.L ∨ Abs sys sys.L u
+
+/-- Branch 1 (Strong Mechanical Complete Physicalism Refuted):
+    Under the explicit bridge premise `HasCompleteX sys → ctx.CanVerifyTotalX`,
+    `HasCompleteX sys` and `ctx.MechanicalOnly` cannot coexist (directly from
+    `breuer_wolpert_no_total_self_verification`). -/
+theorem trilemma_branch1_strong_physicalism_refuted
+    (sys : VerifiableSystem) (ctx : MechanicalContext sys)
+    (hReq : HasCompleteX sys → ctx.CanVerifyTotalX) :
+    ¬ (HasCompleteX sys ∧ ctx.MechanicalOnly) :=
+  dawn_synthesis_incompatibility sys ctx hReq
+
+/-- Branch 2 (Metaphysical Exterior Cannot Handle or Refute `Q`):
+    Any exterior object `e ∉ InX` cannot be handled from inside `InX` AND cannot
+    witness `S_TriggeredBy sys e Q` (since `Expr e Q` forces `InX e` via `expr_inX`). -/
+theorem trilemma_branch2_exterior_cannot_trigger_S
+    (sys : VerifiableSystem) {e Q : sys.Obj}
+    (hExt : Exterior sys e) :
+    (∀ a, sys.InX a → ¬ sys.Handle a e) ∧ ¬ S_TriggeredBy sys e Q :=
+  ⟨fun a ha => exterior_cannot_be_handled_from_inX sys ha hExt,
+   exterior_cannot_trigger_S sys hExt⟩
+
+/-- Branch 3 (Instrumentalist Tools of `L` Cannot Refute `Q`):
+    Using ONLY `Abs sys Q sys.L` (without assuming `IsCompleteTotalOrigin sys Q`),
+    neither `L` itself nor any predictive model/tool abstracted inside `L` can
+    trigger `S_TriggeredBy sys u Q`. -/
+theorem trilemma_branch3_tool_of_L_cannot_trigger_S
+    (sys : VerifiableSystem) {u Q : sys.Obj}
+    (hQL : Abs sys Q sys.L)
+    (hTool : IsToolOfL sys u) :
+    ¬ S_TriggeredBy sys u Q := by
+  intro hS
+  cases hTool with
+  | inl heq =>
+    subst heq
+    exact hS.2 hQL.1
+  | inr hLu =>
+    have hQu : Abs sys Q u := sys.abs_trans Q sys.L u hQL hLu
+    exact hS.2 hQu.1
+
+/-- Necessary Condition for Genuine `S`: if `Abs sys Q sys.L` and some `u` triggers
+    `S_TriggeredBy sys u Q`, then `u` MUST lie inside `InX` (not exterior metaphysics),
+    MUST NOT be `L` or a tool under `L`, and MUST satisfy both Condition A and Condition B. -/
+theorem physicalism_trilemma_necessary_path
+    (sys : VerifiableSystem) {u Q : sys.Obj}
+    (hQL : Abs sys Q sys.L)
+    (hS : S_TriggeredBy sys u Q) :
+    sys.InX u ∧ ¬ IsToolOfL sys u ∧ ConditionA sys u Q ∧ ConditionB sys u Q := by
+  have huInX : sys.InX u := (sys.expr_inX u Q hS.1).1
+  have hNotTool : ¬ IsToolOfL sys u := fun hTool =>
+    trilemma_branch3_tool_of_L_cannot_trigger_S sys hQL hTool hS
+  exact ⟨huInX, hNotTool, hS.2, hS.1⟩
+
+/-- Master Physicalism Trilemma inside `VerifiableSystem` + `MechanicalContext`:
+    bundles Branches 1–3 and the necessary path for genuine refutation `S`.
+    Note: this is a strictly formal trilemma conditional on `VerifiableSystem` and
+    `hReq`; it does not prove real-world consciousness and leaves open whether
+    `HasCompleteX` holds or whether a non-`L`-tool internal `u` triggers `S`. -/
+theorem physicalism_trilemma_master
+    (sys : VerifiableSystem) (ctx : MechanicalContext sys)
+    (hReq : HasCompleteX sys → ctx.CanVerifyTotalX)
+    {Q : sys.Obj} (hQL : Abs sys Q sys.L) :
+    (¬ (HasCompleteX sys ∧ ctx.MechanicalOnly)) ∧
+    (∀ e, Exterior sys e → (∀ a, sys.InX a → ¬ sys.Handle a e) ∧ ¬ S_TriggeredBy sys e Q) ∧
+    (∀ u, IsToolOfL sys u → ¬ S_TriggeredBy sys u Q) ∧
+    (∀ u, S_TriggeredBy sys u Q →
+      sys.InX u ∧ ¬ IsToolOfL sys u ∧ ConditionA sys u Q ∧ ConditionB sys u Q) :=
+  ⟨trilemma_branch1_strong_physicalism_refuted sys ctx hReq,
+   fun _ hExt => trilemma_branch2_exterior_cannot_trigger_S sys hExt,
+   fun _ hTool => trilemma_branch3_tool_of_L_cannot_trigger_S sys hQL hTool,
+   fun _ hS => physicalism_trilemma_necessary_path sys hQL hS⟩
+
+/-- Non-vacuity witness for the necessary path: in `qualiaRefutedBySModel`, `.topX`
+    is an internal, non-`L`-tool refuter satisfying Condition A and Condition B against `.candQ`. -/
+theorem qualiaRefuted_topX_satisfies_necessary_path :
+    qualiaRefutedBySModel.InX .topX ∧
+    ¬ IsToolOfL qualiaRefutedBySModel .topX ∧
+    ConditionA qualiaRefutedBySModel .topX .candQ ∧
+    ConditionB qualiaRefutedBySModel .topX .candQ :=
+  physicalism_trilemma_necessary_path
+    qualiaRefutedBySModel qualiaRefuted_candQ_abstracts_L qualiaRefuted_S_triggered
 
 end QualiaAbstractionV6

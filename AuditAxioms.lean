@@ -356,3 +356,11 @@ import QualiaAbstractionV6
 #print axioms QualiaAbstractionV6.qualiaRefuted_S_triggered
 #print axioms QualiaAbstractionV6.qualiaRefuted_candQ_not_complete
 #print axioms QualiaAbstractionV6.Q_is_genuinely_falsifiable_by_S
+
+-- Section 5: Structural Physicalism Trilemma (v0.6.1)
+#print axioms QualiaAbstractionV6.trilemma_branch1_strong_physicalism_refuted
+#print axioms QualiaAbstractionV6.trilemma_branch2_exterior_cannot_trigger_S
+#print axioms QualiaAbstractionV6.trilemma_branch3_tool_of_L_cannot_trigger_S
+#print axioms QualiaAbstractionV6.physicalism_trilemma_necessary_path
+#print axioms QualiaAbstractionV6.physicalism_trilemma_master
+#print axioms QualiaAbstractionV6.qualiaRefuted_topX_satisfies_necessary_path

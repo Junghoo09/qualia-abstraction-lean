@@ -1,5 +1,5 @@
 name = "qualia_abstraction"
-version = "0.6.0"
+version = "0.6.1"
 defaultTargets = ["QualiaAbstraction", "QualiaAbstractionV3", "QualiaAbstractionV4", "QualiaAbstractionV5", "QualiaAbstractionV6"]
 
 [[lean_lib]]
