@@ -316,7 +316,7 @@ def twoBitCircuitSystem : System where
 theorem twoBitCircuit_isQ : IsQ twoBitCircuitSystem (false, false) := by
   refine ⟨rfl, ?_, ?_⟩
   · intro ⟨_, hfalse⟩
-    simp [twoBitComp] at hfalse
+    simp [twoBitCircuitSystem, twoBitComp] at hfalse
   · refine ⟨⟨rfl, rfl⟩, ?_⟩
     intro ⟨hfalse, _⟩
     cases hfalse
@@ -363,11 +363,13 @@ def chainCircuitSystem : System where
     intro a b h hcomp
     cases h with
     | inl h1 =>
-      match h1 with
-      | ⟨rfl, rfl⟩ => simp [twoBitComp] at hcomp
+      have ⟨ha, hb⟩ := h1
+      subst ha; subst hb
+      simp [twoBitComp] at hcomp
     | inr h2 =>
-      match h2 with
-      | ⟨rfl, rfl⟩ => simp [twoBitComp] at hcomp
+      have ⟨ha, hb⟩ := h2
+      subst ha; subst hb
+      simp [twoBitComp] at hcomp
 
 theorem chain_b_isQ : IsQ chainCircuitSystem (false, false) := by
   refine ⟨rfl, ?_, ?_⟩
@@ -481,10 +483,21 @@ def multiQSystem : System where
   X := (false, false)
   expr_not_comp := by
     intro a b h hcomp
-    match h with
-    | Or.inl ⟨rfl, rfl⟩ => simp [twoBitComp] at hcomp
-    | Or.inr (Or.inl ⟨rfl, rfl⟩) => simp [twoBitComp] at hcomp
-    | Or.inr (Or.inr ⟨rfl, rfl⟩) => simp [twoBitComp] at hcomp
+    cases h with
+    | inl h1 =>
+      have ⟨ha, hb⟩ := h1
+      subst ha; subst hb
+      simp [twoBitComp] at hcomp
+    | inr h2 =>
+      cases h2 with
+      | inl h21 =>
+        have ⟨ha, hb⟩ := h21
+        subst ha; subst hb
+        simp [twoBitComp] at hcomp
+      | inr h22 =>
+        have ⟨ha, hb⟩ := h22
+        subst ha; subst hb
+        simp [twoBitComp] at hcomp
 
 theorem multiQ_extensional_equiv :
     ∀ x : multiQSystem.Obj, IsReal multiQSystem x ↔ IsQ multiQSystem x := by
@@ -496,14 +509,14 @@ theorem multiQ_extensional_equiv :
       refine ⟨rfl, ?_, Or.inl ⟨rfl, rfl⟩, ?_⟩
       · intro h
         match h with
-        | Or.inl ⟨_, h⟩ => simp [twoBitComp] at h
-        | Or.inr (Or.inl ⟨h, _⟩) => simp at h
-        | Or.inr (Or.inr ⟨_, h⟩) => simp [twoBitComp] at h
+        | Or.inl ⟨_, h⟩ => simp [multiQSystem, twoBitComp] at h
+        | Or.inr (Or.inl ⟨h, _⟩) => simp [multiQSystem, twoBitComp] at h
+        | Or.inr (Or.inr ⟨_, h⟩) => simp [multiQSystem, twoBitComp] at h
       · intro h
         match h with
-        | Or.inl ⟨h, _⟩ => simp at h
-        | Or.inr (Or.inl ⟨h, _⟩) => simp at h
-        | Or.inr (Or.inr ⟨h, _⟩) => simp at h
+        | Or.inl ⟨h, _⟩ => simp [multiQSystem] at h
+        | Or.inr (Or.inl ⟨h, _⟩) => simp [multiQSystem] at h
+        | Or.inr (Or.inr ⟨h, _⟩) => simp [multiQSystem] at h
     · intro _ u hu
       match hu.1 with
       | Or.inl ⟨_, h⟩ => simp at h
@@ -542,14 +555,14 @@ theorem multiQ_extensional_equiv :
       refine ⟨rfl, ?_, Or.inr (Or.inl ⟨rfl, rfl⟩), ?_⟩
       · intro h
         match h with
-        | Or.inl ⟨h, _⟩ => simp at h
-        | Or.inr (Or.inl ⟨_, h⟩) => simp [twoBitComp] at h
-        | Or.inr (Or.inr ⟨h, _⟩) => simp at h
+        | Or.inl ⟨h, _⟩ => simp [multiQSystem, twoBitComp] at h
+        | Or.inr (Or.inl ⟨_, h⟩) => simp [multiQSystem, twoBitComp] at h
+        | Or.inr (Or.inr ⟨h, _⟩) => simp [multiQSystem, twoBitComp] at h
       · intro h
         match h with
-        | Or.inl ⟨h, _⟩ => simp at h
-        | Or.inr (Or.inl ⟨h, _⟩) => simp at h
-        | Or.inr (Or.inr ⟨h, _⟩) => simp at h
+        | Or.inl ⟨h, _⟩ => simp [multiQSystem] at h
+        | Or.inr (Or.inl ⟨h, _⟩) => simp [multiQSystem] at h
+        | Or.inr (Or.inr ⟨h, _⟩) => simp [multiQSystem] at h
     · intro _ u hu
       match hu.1 with
       | Or.inl ⟨_, h⟩ => simp at h
