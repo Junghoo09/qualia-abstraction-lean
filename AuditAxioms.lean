@@ -1,6 +1,7 @@
 import QualiaAbstraction
 import QualiaAbstractionV3
 import QualiaAbstractionV4
+import QualiaAbstractionV5
 
 -- =============================================================================
 -- v0.2: QualiaAbstraction (Minimal Relational System + Formal Negative Results)
@@ -166,3 +167,113 @@ import QualiaAbstractionV4
 #print axioms QualiaAbstractionV4.automorphism_transitivity_refutes_total_system
 #print axioms QualiaAbstractionV4.homogeneous_int_order_cannot_be_total_system
 #print axioms QualiaAbstractionV4.symmetry_break_eliminates_symmetric_origin
+
+-- =============================================================================
+-- v0.5: QualiaAbstractionV5 (Cantor-Boolean Mereological Total-System,
+--       Operational Ablation, Internal Arithmetic, Non-Degenerate Reflective val,
+--       & 4-Theorem Goal 2 Verdict — 100% Public Theorems, 0 Private Theorems)
+-- =============================================================================
+
+-- Part 1: Cantor Diagonalization, Countable/Computable Impossibility, & Derived Origin
+#print axioms QualiaAbstractionV5.eq_rec_inj_v5
+#print axioms QualiaAbstractionV5.cantor_no_surj_nat_to_inX
+#print axioms QualiaAbstractionV5.cantor_diagonal_unexpressible_in_L
+#print axioms QualiaAbstractionV5.no_countable_model_of_v5
+#print axioms QualiaAbstractionV5.no_nat_model_of_v5
+#print axioms QualiaAbstractionV5.optionNatToNat_inj
+#print axioms QualiaAbstractionV5.no_option_nat_model_of_v5
+#print axioms QualiaAbstractionV5.listBoolToNat_pos
+#print axioms QualiaAbstractionV5.listBoolToNat_inj
+#print axioms QualiaAbstractionV5.no_list_bool_model_of_v5
+#print axioms QualiaAbstractionV5.no_finite_model_of_v5
+#print axioms QualiaAbstractionV5.bit2ToNat_inj
+#print axioms QualiaAbstractionV5.no_2bit_circuit_model_of_v5
+#print axioms QualiaAbstractionV5.kBitToNat_inj
+#print axioms QualiaAbstractionV5.no_kbit_circuit_model_of_v5
+#print axioms QualiaAbstractionV5.derivedX_inX
+#print axioms QualiaAbstractionV5.inX_partOf_derivedX
+#print axioms QualiaAbstractionV5.join_rem_eq_derivedX
+#print axioms QualiaAbstractionV5.total_abstracts_parts_derived
+#print axioms QualiaAbstractionV5.L_ne_derivedX_thm
+#print axioms QualiaAbstractionV5.derivedX_abstracts_L
+#print axioms QualiaAbstractionV5.abs_ne_v5
+#print axioms QualiaAbstractionV5.abs_asymm_v5
+#print axioms QualiaAbstractionV5.abs_trans_derived
+#print axioms QualiaAbstractionV5.no_cycle2_v5
+#print axioms QualiaAbstractionV5.no_cycle3_v5
+#print axioms QualiaAbstractionV5.absPath_implies_abs_v5
+#print axioms QualiaAbstractionV5.no_abs_cycle_v5
+#print axioms QualiaAbstractionV5.derivedX_isRealInX
+#print axioms QualiaAbstractionV5.unique_real_inX_v5
+#print axioms QualiaAbstractionV5.isRealInX_iff_derivedX
+#print axioms QualiaAbstractionV5.exists_unique_origin_derived
+#print axioms QualiaAbstractionV5.exterior_not_isRealInX_v5
+#print axioms QualiaAbstractionV5.isCompleteInX_iff_derivedX
+#print axioms QualiaAbstractionV5.derivedX_isQ
+#print axioms QualiaAbstractionV5.derivedX_isTotalQ
+#print axioms QualiaAbstractionV5.isTotalQ_iff_derivedX
+#print axioms QualiaAbstractionV5.const_val_fails_v5
+#print axioms QualiaAbstractionV5.id_val_fails_v5
+#print axioms QualiaAbstractionV5.val_bot_eq_bot
+#print axioms QualiaAbstractionV5.L_abstracts_num
+#print axioms QualiaAbstractionV5.L_infinite_expr_derived
+#print axioms QualiaAbstractionV5.addOp_comm_on_num
+#print axioms QualiaAbstractionV5.mulOp_comm_on_num
+
+-- Part 2: Operational Ablation, Trivial Auto-Extension Refutation, & Linear Order Impossibility
+#print axioms QualiaAbstractionV5.join_bot_left
+#print axioms QualiaAbstractionV5.remove_disjoint_thm
+#print axioms QualiaAbstractionV5.partOf_implies_remove_eq_bot
+#print axioms QualiaAbstractionV5.proper_part_implies_remove_ne_bot
+#print axioms QualiaAbstractionV5.no_self_survival_partial
+#print axioms QualiaAbstractionV5.abs_implies_removal_dep_partial
+#print axioms QualiaAbstractionV5.dep_monotone_partOf_partial
+#print axioms QualiaAbstractionV5.no_self_survival_intact
+#print axioms QualiaAbstractionV5.abs_destroys_intact
+#print axioms QualiaAbstractionV5.overlap_destroys_intact
+#print axioms QualiaAbstractionV5.trivial_not_expr_fails_v5
+#print axioms QualiaAbstractionV5.trivial_neq_not_expr_fails_v5
+#print axioms QualiaAbstractionV5.trivial_neq_not_abs_fails_v5
+#print axioms QualiaAbstractionV5.no_linear_order_admits_remove
+#print axioms QualiaAbstractionV5.no_linear_order_admits_ablation
+
+-- Part 3: Constructive Uncountable Boolean Consistency Model (v5BooleanModel)
+#print axioms QualiaAbstractionV5.decodeEven_zero
+#print axioms QualiaAbstractionV5.decodeEven_one
+#print axioms QualiaAbstractionV5.decodeEven_two_mul
+#print axioms QualiaAbstractionV5.decodeEven_two_mul_add_one
+#print axioms QualiaAbstractionV5.decodeEven_negCode
+#print axioms QualiaAbstractionV5.decodeEven_joinCode
+#print axioms QualiaAbstractionV5.V5Set_ext
+#print axioms QualiaAbstractionV5.v5Num_inj
+#print axioms QualiaAbstractionV5.v5Join_logic_rem
+#print axioms QualiaAbstractionV5.v5Boolean_partOf_antisymm
+#print axioms QualiaAbstractionV5.v5BooleanModel_derivedX_eq
+#print axioms QualiaAbstractionV5.intermediate_part_can_be_local_isQ
+
+-- Part 4: Goal 2 — 4-Theorem Verdict (Isomorphism Barrier, Symmetry Breaking, & Independence Pair)
+#print axioms QualiaAbstractionV5.v5_iso_inj
+#print axioms QualiaAbstractionV5.v5_iso_map_derivedX
+#print axioms QualiaAbstractionV5.v5_iso_preserves_Abs
+#print axioms QualiaAbstractionV5.v5_iso_preserves_FalsifierS
+#print axioms QualiaAbstractionV5.v5_iso_preserves_IsRealInX
+#print axioms QualiaAbstractionV5.v5_iso_preserves_IsQ
+#print axioms QualiaAbstractionV5.v5_iso_preserves_IsTotalQ
+#print axioms QualiaAbstractionV5.v5_iso_preserves_IsCompleteInX
+#print axioms QualiaAbstractionV5.v5_iso_preserves_SurvivesPartial
+#print axioms QualiaAbstractionV5.v5_iso_preserves_SurvivesIntact
+#print axioms QualiaAbstractionV5.v5_iso_preserves_all
+#print axioms QualiaAbstractionV5.v5_phenomenal_physical_iso_indistinguishable
+#print axioms QualiaAbstractionV5.v5_non_iso_separation_necessary
+#print axioms QualiaAbstractionV5.plain_auto_v5_preserves_Abs
+#print axioms QualiaAbstractionV5.plain_auto_v5_preserves_IsRealInX
+#print axioms QualiaAbstractionV5.plain_auto_v5_fixes_X
+#print axioms QualiaAbstractionV5.v5_not_homogeneous_inX
+#print axioms QualiaAbstractionV5.optInt_has_exterior_and_comp_exterior
+#print axioms QualiaAbstractionV5.optInt_homogeneous_inX
+#print axioms QualiaAbstractionV5.option_int_homogeneous_refuted_purely_by_symmetry
+#print axioms QualiaAbstractionV5.anti_illusionist_grounding_refutes_zombie
+#print axioms QualiaAbstractionV5.anti_illusionist_grounding_forces_immediate_X
+#print axioms QualiaAbstractionV5.functional_illusion_v5_consistent
+#print axioms QualiaAbstractionV5.phenomenal_grounded_v5_consistent
+#print axioms QualiaAbstractionV5.anti_illusionist_grounding_independent_of_v5
