@@ -1,6 +1,9 @@
 name = "qualia_abstraction"
-version = "0.2.0"
-defaultTargets = ["QualiaAbstraction"]
+version = "0.3.0"
+defaultTargets = ["QualiaAbstraction", "QualiaAbstractionV3"]
 
 [[lean_lib]]
 name = "QualiaAbstraction"
+
+[[lean_lib]]
+name = "QualiaAbstractionV3"
