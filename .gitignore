@@ -1,0 +1,8 @@
+.lake/
+build/
+axioms_output.txt
+*.olean
+*.ilean
+*.trace
+.DS_Store
+Thumbs.db

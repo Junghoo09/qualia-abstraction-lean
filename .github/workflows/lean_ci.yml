@@ -1,0 +1,38 @@
+name: Lean 4 Kernel Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Verify Lean toolchain
+        run: |
+          lean --version
+          lake --version
+
+      - name: Build QualiaAbstraction library
+        run: lake build
+
+      - name: Run axiom audit (#print axioms) and enforce zero sorryAx
+        run: |
+          set -o pipefail
+          lake env lean AuditAxioms.lean | tee axioms_output.txt
+          if grep -q "sorryAx" axioms_output.txt; then
+            echo "ERROR: sorryAx detected in proof dependency tree!"
+            exit 1
+          fi
+          echo "PASS: Zero sorryAx detected across all theorems."
