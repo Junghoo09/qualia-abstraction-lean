@@ -286,9 +286,15 @@ theorem kBitToFin_inj : ∀ (k : Nat) (f g : Fin k → Bool),
           (if g ⟨0, Nat.zero_lt_succ k⟩ then 1 else 0) :=
       congrArg Fin.val h
     have h0 : f ⟨0, Nat.zero_lt_succ k⟩ = g ⟨0, Nat.zero_lt_succ k⟩ := by
-      cases hf0 : f ⟨0, Nat.zero_lt_succ k⟩ <;>
-      cases hg0 : g ⟨0, Nat.zero_lt_succ k⟩ <;>
-      simp [hf0, hg0] at hval ⊢ <;> omega
+      cases hf0 : f ⟨0, Nat.zero_lt_succ k⟩ <;> cases hg0 : g ⟨0, Nat.zero_lt_succ k⟩
+      · rfl
+      · rw [hf0, hg0] at hval
+        simp at hval
+        omega
+      · rw [hf0, hg0] at hval
+        simp at hval
+        omega
+      · rfl
     have htail_val :
         (kBitToFin k (fun i => f ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩)).val =
         (kBitToFin k (fun i => g ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩)).val := by
