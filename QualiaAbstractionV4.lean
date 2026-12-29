@@ -190,7 +190,7 @@ private theorem skipAt_inj (k i j : Nat) (h : skipAt k i = skipAt k j) : i = j :
     have hkj : k < j := h.symm ▸ Nat.lt_succ_of_le hki
     exact False.elim (Nat.lt_asymm hj hkj)
   · simp [hi, hj] at h
-    exact Nat.succ.inj h
+    exact h
 
 private theorem eq_rec_inj {α β : Type} (h : α = β) {a b : α}
     (hab : (h ▸ a) = (h ▸ b)) : a = b := by
@@ -214,14 +214,14 @@ theorem no_inj_nat_to_fin :
               exact skipAt_ne k m (hinj _ _ hf))⟩
         apply no_inj_nat_to_fin n g
         intro i j hij
-        have hval : (f (skipAt k i)).val = (f (skipAt k j)).val := congrArg Fin.val hij
+        have hval : (g i).val = (g j).val := congrArg Fin.val hij
         exact skipAt_inj k i j (hinj _ _ (Fin.ext hval))
     · let g : Nat → Fin n := fun m =>
         ⟨(f m).val,
           lt_of_lt_succ_ne (f m).isLt (fun heq => hex ⟨m, heq⟩)⟩
       apply no_inj_nat_to_fin n g
       intro i j hij
-      have hval : (f i).val = (f j).val := congrArg Fin.val hij
+      have hval : (g i).val = (g j).val := congrArg Fin.val hij
       exact hinj i j (Fin.ext hval)
 
 /-- Theorem 2 (General Finite Embedding Impossibility):
@@ -279,9 +279,12 @@ theorem kBitToFin_inj : ∀ (k : Nat) (f g : Fin k → Bool),
     funext i
     exact False.elim (Nat.not_lt_zero i.val i.isLt)
   | k + 1, f, g, h => by
-    have hval : (kBitToFin (k + 1) f).val = (kBitToFin (k + 1) g).val :=
+    have hval :
+        (kBitToFin k (fun i => f ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩)).val * 2 +
+          (if f ⟨0, Nat.zero_lt_succ k⟩ then 1 else 0) =
+        (kBitToFin k (fun i => g ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩)).val * 2 +
+          (if g ⟨0, Nat.zero_lt_succ k⟩ then 1 else 0) :=
       congrArg Fin.val h
-    simp only [kBitToFin] at hval
     have h0 : f ⟨0, Nat.zero_lt_succ k⟩ = g ⟨0, Nat.zero_lt_succ k⟩ := by
       cases hf0 : f ⟨0, Nat.zero_lt_succ k⟩ <;>
       cases hg0 : g ⟨0, Nat.zero_lt_succ k⟩ <;>
@@ -799,7 +802,7 @@ theorem intermediate_bridge_isQ_and_falsified :
   have hQ : IsQ intermediateBridgeModel .bridgeB :=
     ⟨rfl, fun h => h, ⟨trivial, fun h => h⟩⟩
   have hS : FalsifierS intermediateBridgeModel .bridgeB :=
-    proper_part_falsified_by_S intermediateBridgeModel trivial (by decide)
+    proper_part_falsified_by_S intermediateBridgeModel trivial (fun h => by cases h)
   have hNotReal : ¬ IsRealInX intermediateBridgeModel .bridgeB :=
     falsifierS_refutes_realInX intermediateBridgeModel hS
   exact ⟨hQ, hS, hNotReal⟩
@@ -1102,8 +1105,9 @@ def phenomenalPhysicalIso : SystemIso phenomenalTotalInfModel physicalTotalInfMo
     constructor
     · intro ⟨hne, hneExpr⟩
       refine ⟨fun h => hne ?_, ?_⟩
-      · have h' := congrArg physToPhenom h
-        cases a <;> cases u <;> simp [phenomToPhys, physToPhenom] at h' ⊢
+      · have ha : physToPhenom (phenomToPhys a) = a := by cases a <;> rfl
+        have hu : physToPhenom (phenomToPhys u) = u := by cases u <;> rfl
+        exact ha.symm.trans ((congrArg physToPhenom h).trans hu)
       · intro he
         apply hneExpr
         cases a <;> cases u <;> simp [phenomToPhys, phenomExpr, physExpr] at he ⊢
@@ -1241,18 +1245,22 @@ theorem homogeneous_int_order_cannot_be_total_system
     toFun := fun x => ofInt (toInt x + shift)
     invFun := fun y => ofInt (toInt y - shift)
     left_inv := fun x => by
+      dsimp only
       have h : toInt (ofInt (toInt x + shift)) - shift = toInt x := by
         rw [right_inv]; omega
       rw [h, left_inv]
     right_inv := fun y => by
+      dsimp only
       have h : toInt (ofInt (toInt y - shift)) + shift = toInt y := by
         rw [right_inv]; omega
       rw [h, left_inv]
     map_InX := fun _ => ⟨fun _ => all_inX _, fun _ => all_inX _⟩
     map_Expr := fun x y => by
+      dsimp only
       rw [expr_iff_lt, expr_iff_lt, right_inv, right_inv]
       constructor <;> (intro h; omega)
   }, ?_⟩
+  dsimp only
   have h : toInt a + shift = toInt b := by omega
   rw [h, left_inv]
 
