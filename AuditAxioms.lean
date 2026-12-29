@@ -2,6 +2,7 @@ import QualiaAbstraction
 import QualiaAbstractionV3
 import QualiaAbstractionV4
 import QualiaAbstractionV5
+import QualiaAbstractionV6
 
 -- =============================================================================
 -- v0.2: QualiaAbstraction (Minimal Relational System + Formal Negative Results)
@@ -277,3 +278,81 @@ import QualiaAbstractionV5
 #print axioms QualiaAbstractionV5.functional_illusion_v5_consistent
 #print axioms QualiaAbstractionV5.phenomenal_grounded_v5_consistent
 #print axioms QualiaAbstractionV5.anti_illusionist_grounding_independent_of_v5
+
+-- =============================================================================
+-- v0.6: QualiaAbstractionV6 (VerifiableSystem with Piece #3 Undecidable Exterior,
+--       Cardinality-Free Breuer–Wolpert / Lawvere Self-Verification Impossibility,
+--       Dawn Synthesis Dilemma vs. Physicalist Escapes, & Two-Sided FalsifierS
+--       Falsifiability with Anesthesia Correlation Non-Sufficiency —
+--       100% Public Theorems, 0 Private Theorems)
+-- =============================================================================
+
+-- Section 1: VerifiableSystem & Piece #3 Independence
+#print axioms QualiaAbstractionV6.abs_ne
+#print axioms QualiaAbstractionV6.abs_asymm
+#print axioms QualiaAbstractionV6.abs_inX
+#print axioms QualiaAbstractionV6.abs_trans_v6
+#print axioms QualiaAbstractionV6.exterior_cannot_be_expressed
+#print axioms QualiaAbstractionV6.exterior_cannot_express
+#print axioms QualiaAbstractionV6.exterior_cannot_be_handled_from_inX
+#print axioms QualiaAbstractionV6.complete_origin_unique
+#print axioms QualiaAbstractionV6.L_cannot_be_complete_origin
+#print axioms QualiaAbstractionV6.complete_origin_ne_L
+#print axioms QualiaAbstractionV6.complete_origin_abstracts_L
+#print axioms QualiaAbstractionV6.complete_origin_triggers_S_on_parts
+#print axioms QualiaAbstractionV6.complete_origin_no_falsifierS
+#print axioms QualiaAbstractionV6.absPathV6_implies_abs
+#print axioms QualiaAbstractionV6.no_abs_cycle_v6
+#print axioms QualiaAbstractionV6.emptyExteriorModel_has_no_exterior
+#print axioms QualiaAbstractionV6.emptyExteriorModel_true_is_complete
+#print axioms QualiaAbstractionV6.emptyExteriorModel_has_completeX
+#print axioms QualiaAbstractionV6.nonEmptyExteriorModel_has_exterior
+#print axioms QualiaAbstractionV6.nonEmptyExteriorModel_some_true_is_complete
+#print axioms QualiaAbstractionV6.nonEmptyExteriorModel_has_completeX
+#print axioms QualiaAbstractionV6.exterior_existence_independent
+
+-- Section 2: Cardinality-Free Breuer–Wolpert / Lawvere Self-Verification Impossibility
+#print axioms QualiaAbstractionV6.lawvere_no_total_self_verification
+#print axioms QualiaAbstractionV6.no_surjective_mechanical_verifier
+#print axioms QualiaAbstractionV6.breuer_wolpert_no_total_self_verification
+#print axioms QualiaAbstractionV6.no_complete_internal_prop_verifier
+#print axioms QualiaAbstractionV6.no_complete_internal_query_verifier
+#print axioms QualiaAbstractionV6.finite_physical_universe_cannot_self_verify
+#print axioms QualiaAbstractionV6.countable_universe_cannot_self_verify
+#print axioms QualiaAbstractionV6.uncountable_universe_cannot_self_verify
+
+-- Section 3: Dawn Synthesis Dilemma vs. Physicalist Escapes & Frontier 1 Independence
+#print axioms QualiaAbstractionV6.mechanical_only_refutes_total_self_verification
+#print axioms QualiaAbstractionV6.excluding_nonmechanical_breaks_complete_X
+#print axioms QualiaAbstractionV6.complete_X_with_self_verification_refutes_mechanical_only
+#print axioms QualiaAbstractionV6.dawn_synthesis_incompatibility
+#print axioms QualiaAbstractionV6.dawn_synthesis_three_way_incompatibility
+#print axioms QualiaAbstractionV6.noCompleteXPhysicalistModel_no_completeX
+#print axioms QualiaAbstractionV6.physicalist_escape_model_consistent
+#print axioms QualiaAbstractionV6.nonmechanical_completeX_model_consistent
+#print axioms QualiaAbstractionV6.completeX_without_self_verification_consistent
+#print axioms QualiaAbstractionV6.L_requires_complete_X_blocks_physicalist_escape
+#print axioms QualiaAbstractionV6.hasCompleteX_independent_of_verifiable_system
+
+-- Section 4: Two-Sided Falsifiability of Candidate Q & Anesthesia Correlation Non-Sufficiency
+#print axioms QualiaAbstractionV6.S_triggeredBy_iff_abs
+#print axioms QualiaAbstractionV6.S_triggeredBy_implies_falsifierS
+#print axioms QualiaAbstractionV6.falsifierS_refutes_Q_as_complete_X
+#print axioms QualiaAbstractionV6.falsifierS_exists_refutes_Q_as_complete_X
+#print axioms QualiaAbstractionV6.exterior_cannot_trigger_S
+#print axioms QualiaAbstractionV6.anesthesiaExterior_coOff
+#print axioms QualiaAbstractionV6.anesthesiaExterior_condA
+#print axioms QualiaAbstractionV6.anesthesiaExterior_not_condB
+#print axioms QualiaAbstractionV6.anesthesiaExterior_not_S
+#print axioms QualiaAbstractionV6.anesthesiaExterior_Q_complete
+#print axioms QualiaAbstractionV6.anesthesiaInternal_coOff
+#print axioms QualiaAbstractionV6.anesthesiaInternal_condA
+#print axioms QualiaAbstractionV6.anesthesiaInternal_not_condB
+#print axioms QualiaAbstractionV6.anesthesiaInternal_not_S
+#print axioms QualiaAbstractionV6.anesthesiaInternal_both_abstract_L
+#print axioms QualiaAbstractionV6.anesthesia_correlation_does_not_trigger_S
+#print axioms QualiaAbstractionV6.qualiaRefuted_topX_is_complete
+#print axioms QualiaAbstractionV6.qualiaRefuted_candQ_abstracts_L
+#print axioms QualiaAbstractionV6.qualiaRefuted_S_triggered
+#print axioms QualiaAbstractionV6.qualiaRefuted_candQ_not_complete
+#print axioms QualiaAbstractionV6.Q_is_genuinely_falsifiable_by_S
