@@ -1,6 +1,15 @@
 name = "qualia_abstraction"
-version = "0.6.1"
-defaultTargets = ["QualiaAbstraction", "QualiaAbstractionV3", "QualiaAbstractionV4", "QualiaAbstractionV5", "QualiaAbstractionV6"]
+version = "0.7.0"
+defaultTargets = [
+  "QualiaAbstraction",
+  "QualiaAbstractionV3",
+  "QualiaAbstractionV4",
+  "QualiaAbstractionV5",
+  "QualiaAbstractionV6",
+  "QualiaAbstractionV7",
+  "QualiaEvidenceV7",
+  "QualiaBridgeV7",
+]
 
 [[lean_lib]]
 name = "QualiaAbstraction"
@@ -16,3 +25,15 @@ name = "QualiaAbstractionV5"
 
 [[lean_lib]]
 name = "QualiaAbstractionV6"
+
+[[lean_lib]]
+name = "QualiaAbstractionV7"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "QualiaEvidenceV7"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "QualiaBridgeV7"
+leanOptions = { warningAsError = true }

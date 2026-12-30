@@ -3,6 +3,9 @@ import QualiaAbstractionV3
 import QualiaAbstractionV4
 import QualiaAbstractionV5
 import QualiaAbstractionV6
+import QualiaAbstractionV7
+import QualiaEvidenceV7
+import QualiaBridgeV7
 
 -- =============================================================================
 -- v0.2: QualiaAbstraction (Minimal Relational System + Formal Negative Results)
@@ -364,3 +367,32 @@ import QualiaAbstractionV6
 #print axioms QualiaAbstractionV6.physicalism_trilemma_necessary_path
 #print axioms QualiaAbstractionV6.physicalism_trilemma_master
 #print axioms QualiaAbstractionV6.qualiaRefuted_topX_satisfies_necessary_path
+
+-- v0.7 additions by Yeobaek (OpenAI Codex, AI)
+-- Policies, prediction, and realization under a fixed observation
+#print axioms QualiaAbstractionV7.policy_implies_common_action
+#print axioms QualiaAbstractionV7.achievable_iff_common_action
+#print axioms QualiaAbstractionV7.same_observation_common_action
+#print axioms QualiaAbstractionV7.achievable_of_refinement
+#print axioms QualiaAbstractionV7.predictable_values_agree
+#print axioms QualiaAbstractionV7.predictable_iff_constant
+#print axioms QualiaAbstractionV7.recoverable_iff_injective
+#print axioms QualiaAbstractionV7.one_light_initially
+#print axioms QualiaAbstractionV7.initial_not_predictable
+#print axioms QualiaAbstractionV7.left_guarantees_equal
+#print axioms QualiaAbstractionV7.count_after_left_not_predictable
+#print axioms QualiaAbstractionV7.coarse_blackout_impossible
+#print axioms QualiaAbstractionV7.finer_blackout_possible
+
+-- What a record settles and what changes with additional evidence
+#print axioms QualiaEvidenceV7.no_support_no_verdict
+#print axioms QualiaEvidenceV7.disagreement_blocks_verdict
+#print axioms QualiaEvidenceV7.extend_supported
+#print axioms QualiaEvidenceV7.derived_record_iff
+#print axioms QualiaEvidenceV7.left_alone_insufficient
+#print axioms QualiaEvidenceV7.same_alone_insufficient
+#print axioms QualiaEvidenceV7.paired_sufficient
+#print axioms QualiaEvidenceV7.unseen_label_underdetermined
+
+-- Global prediction and settled answers at every supported reading
+#print axioms QualiaBridgeV7.predictable_iff_all_seen_settle

@@ -24,7 +24,7 @@ jobs:
           lean --version
           lake --version
 
-      - name: Build QualiaAbstraction (v0.2), V3 (v0.3), V4 (v0.4), V5 (v0.5), and V6 (v0.6) libraries
+      - name: Build all modules including the v0.7 libraries
         run: lake build
 
       - name: Run axiom audit (#print axioms) and enforce zero sorryAx
