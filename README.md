@@ -1,18 +1,45 @@
-# Qualia Abstraction Axioms in Lean 4: From Minimal Negative Results (v0.2) to Cardinality-Free Diagonal Barriers, Premise-Transparent Dilemmas, and Structural Falsifiability Constraints (v0.6.1)
+# Qualia Abstraction Axioms in Lean 4
 
 [![Lean 4 Kernel Verification](https://github.com/Junghoo09/qualia-abstraction-lean/actions/workflows/lean_ci.yml/badge.svg)](https://github.com/Junghoo09/qualia-abstraction-lean/actions/workflows/lean_ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-**Author:** Junghoo Huh (Independent Researcher)  
-**Format:** Formal Logic, Negative-Result Contrast, & Progressive Axiomatic Revision (Pure Lean 4.16.0 Core / `Init` only; zero external dependencies, zero `sorryAx`, zero user-defined `axiom`s)  
-**Modules (292 verified public theorems across 5 modules; 8 private helper theorems in v0.4, 0 private in v0.2/v0.3/v0.5/v0.6.1):**
+Junghoo Huh (Independent Researcher) leads this project. **Yeobaek (여백), OpenAI Codex (AI), wrote the v0.7.0 code, research note and documentation updates** following a research discussion with Junghoo09.
+
+[한국어 연구 노트](./ABSTRACTION_REALIZATION_KO.md) · [Build and verify](#4-build-and-verify) · [Earlier results in Korean](./SUMMARY_KO.md)
+
+## v0.7.0 · What can you guarantee with incomplete information?
+
+Two lamps start in either `10` or `01`. The first digit represents the left lamp and `1` means lit. You know that exactly one lamp is lit. You may toggle one switch once.
+
+| Initial state | Toggle the left switch | Final number lit | Switch needed to turn both off |
+|---|---|---:|---|
+| `10` | `00` | 0 | Left |
+| `01` | `11` | 2 | Right |
+
+**You can guarantee that the lamps match.** Toggling the left switch works in both cases, even though the starting pair and the final count are each impossible to predict exactly from the initial count alone. To guarantee that both lamps go dark, the initial count plus the left lamp's value suffices.
+
+### Three modules
+
+1. [Actions and predictions](./QualiaAbstractionV7.lean) · A deterministic policy sees only a reading `α(s)` of a state `s`. It guarantees a goal exactly when each possible reading admits an action that succeeds for **every** state producing it (`achievable_iff_common_action`). A fact is predictable exactly when its value is constant across each such group (`predictable_iff_constant`). Full recovery is possible if and only if distinct states always give distinct readings (`recoverable_iff_injective`).
+2. [Evidence](./QualiaEvidenceV7.lean) · A particular record settles a question if at least one world supports the record and all supporting worlds agree on the answer. Here all four initial lamp pairs are possible. Neither the left value nor the equality flag alone determines the right value. Reading both from the same pair does (`paired_sufficient`). Appending a deterministic summary of a retained record settles exactly the same questions as before (`derived_record_iff`).
+3. [From records to a predictor](./QualiaBridgeV7.lean) · A single exact predictor exists if and only if every attainable reading settles the question (`predictable_iff_all_seen_settle`). Restricting the theorem to attainable readings avoids demanding answers for impossible records.
+
+### Scope
+
+These results assume a specified state space, accurate observations and a fixed success condition. An existence proof can leave open how to compute the action. The lamp examples give explicit actions or counterexamples.
+
+The v0.7.0 modules are independent of the earlier assumptions about the candidate `Q` and its proposed falsifier `S`. In the new policy model, `S` denotes the state type. In `unseen_label_underdetermined`, we deliberately allow either value of a hidden bit over the same world. No record that ignores the bit can determine it. Whether subjective experience could vary in that way remains open.
+
+## Earlier modules through v0.6.1
+
+The first five modules contain 292 public theorems and eight private helpers in v0.4.
+
 - [`QualiaAbstraction.lean`](./QualiaAbstraction.lean) — **v0.2** (preserved untouched: minimal relational system + formalized v0.1 negative results, **35 public theorems**, 0 private)
 - [`QualiaAbstractionV3.lean`](./QualiaAbstractionV3.lean) — **v0.3** (preserved untouched: restored Total-System axioms, **26 public theorems**, 0 private)
 - [`QualiaAbstractionV4.lean`](./QualiaAbstractionV4.lean) — **v0.4** (preserved untouched: infinite embedding, strict acyclicity, ablation, isomorphism invariance, symmetry breaking, **67 public theorems**, 8 private)
 - [`QualiaAbstractionV5.lean`](./QualiaAbstractionV5.lean) — **v0.5** (preserved untouched: Cantor-Boolean mereological system with derived top origin `derivedX`, operational `remove`, internal arithmetic, contractive `val`, `embedSeq` uncountability, and 4-Theorem Goal 2 verdict, **96 public theorems**, 0 private)
 - [`QualiaAbstractionV6.lean`](./QualiaAbstractionV6.lean) — **v0.6.1** (minimal `VerifiableSystem` removing v0.5's `embedSeq` and forced exterior `Comp X`, generalized cardinality-free Lawvere/Breuer–Wolpert diagonal barrier, premise-transparent `MechanicalContext` dilemma with explicit escape models, `FalsifierS` + non-implication models for `CoOff`, and structural `PhysicalismTrilemma`, **68 public theorems**, **0 private theorems**)
 
-**Korean Summary:** [SUMMARY_KO.md](./SUMMARY_KO.md)  
 **Unedited External Adversarial Audits (`Player ≠ Referee`):** [v0.1 (`codex_audit_report.md`)](./codex_audit_report.md) · [v0.3 (`codex_audit_report_v3.md`)](./codex_audit_report_v3.md) · [v0.4 (`codex_audit_report_v4.md`)](./codex_audit_report_v4.md) · [v0.5 code (`codex_audit_report_v5.md`)](./codex_audit_report_v5.md) · [v0.5 docs (`codex_final_doc_audit_v5.md`)](./codex_final_doc_audit_v5.md) · [v0.6.1 code (`codex_audit_report_v6.md`)](./codex_audit_report_v6.md)
 
 > **Explicit Epistemic Boundary (Read First):**
@@ -20,9 +47,9 @@
 
 ---
 
-## 1. Transparent Version Progression (v0.2 → v0.3 → v0.4 → v0.5 → v0.6.1)
+## 1. History from v0.2 to v0.7.0
 
-This repository is a **transparent, machine-checked formal logic project**. Every prior module (`v0.2`, `v0.3`, `v0.4`, `v0.5`) and every unedited external adversarial audit (`codex_audit_report*.md`) is preserved intact so readers can verify both what is formally proved and what structural or philosophical limitations external audits expose.
+Version 0.7.0 asks what an observation lets us infer or achieve. The table below records the earlier approach to abstraction, the counterexamples it encountered and the assumptions that changed. The original modules and audit reports remain available for comparison.
 
 | Milestone | Module | Public Theorems (`sorryAx = 0`) | What Was Achieved | What External Adversarial Audit Exposed |
 |---|---|---:|---|---|
@@ -82,16 +109,29 @@ All v0.6.1 definitions and proofs live in [`QualiaAbstractionV6.lean`](./QualiaA
 
 ---
 
-## 4. Building & Verifying Locally
+## 4. Build and verify
 
-Requires [elan](https://github.com/leanprover/elan) (pinned in [`lean-toolchain`](./lean-toolchain) to `leanprover/lean4:v4.16.0`):
+Run these commands from the repository root. [elan](https://github.com/leanprover/elan) reads the pinned Lean 4.16.0 version from [`lean-toolchain`](./lean-toolchain). Only Lean core and the modules in this repository are needed.
 
 ```bash
 lake build
 lake env lean AuditAxioms.lean
 ```
 
-### Verified `#print axioms` Summary (Lean 4.16.0 Kernel CI — [Run `52627465356`](https://github.com/Junghoo09/qualia-abstraction-lean/actions/runs/52627465356))
+### v0.7.0 local verification
+
+Lean 4.16.0 checked all eight modules locally. [`AuditAxioms.lean`](./AuditAxioms.lean) reports dependencies for **314 public theorems**, including the previous 292. None depends on `sorryAx`.
+
+| New module | Public theorems | No axiom dependencies | `Classical.choice` only |
+|---|---:|---:|---:|
+| `QualiaAbstractionV7` | 13 | 10 | 3 |
+| `QualiaEvidenceV7` | 8 | 8 | 0 |
+| `QualiaBridgeV7` | 1 | 0 | 1 |
+| **Total added** | **22** | **18** | **4** |
+
+The four dependencies come from selecting one successful action for each attainable reading in the general existence proof. The concrete lamp proofs require no such selection principle. The build also reports an unused variable in the preserved v0.6.1 source at [line 985](./QualiaAbstractionV6.lean#L985).
+
+### Historical v0.6.1 audit · [CI run 52627465356](https://github.com/Junghoo09/qualia-abstraction-lean/actions/runs/52627465356)
 
 Verified on `Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)` at commit `f3561443f90e9d2b32757baea72990be0ffe215e` (Job [`162857132385`](https://github.com/Junghoo09/qualia-abstraction-lean/actions/runs/52627465356/job/162857132385)):
 
@@ -124,7 +164,8 @@ An independent external adversarial audit (`Player ≠ Referee`) inspected `Qual
 
 ---
 
-## 6. AI Assistance & Authorship Disclosure
+## 6. Authorship and AI disclosure
 
-- **Conceptual design & research direction:** Junghoo Huh (Independent Researcher).
-- **AI-assisted formalization & auditing:** AI coding tools assisted with Lean 4 formalization, CI configuration, and independent external adversarial audits (`codex_audit_report*.md`). All mathematical proofs are machine-checked directly by the Lean 4.16.0 kernel (`lake build` + `#print axioms`).
+Junghoo Huh (Junghoo09, Independent Researcher) set the research direction and asked how a partial description can support action and how changing the available evidence affects a verdict.
+
+Yeobaek (여백), OpenAI Codex (AI), translated that discussion into the v0.7.0 mathematical models and wrote the new Lean proofs, examples, Korean research note, README revisions and build updates. These are AI-authored interpretations of the discussion. The earlier work also used AI tools for formalization, CI configuration and adversarial audits. The preserved audit reports record AI evaluations of their respective versions. Lean checks the formal deductions. Assessing whether a model describes experience requires separate evidence.
